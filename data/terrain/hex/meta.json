@@ -1,0 +1,51 @@
+{
+ "built_utc": "2026-11-04T20:09:48.278433+00:00",
+ "cities": {
+  "mumbai": {
+   "hexes": 15181,
+   "buildings": 945584,
+   "households": 4657260.409040259,
+   "floors_known_share": 0.007898822315098395,
+   "rera_points": 11208,
+   "societies": 1718,
+   "worship": 5181
+  },
+  "pune": {
+   "hexes": 14211,
+   "buildings": 818602,
+   "households": 1682594.8171489849,
+   "floors_known_share": 0.004512571432759754,
+   "rera_points": 7355,
+   "societies": 651,
+   "worship": 2124
+  },
+  "bengaluru": {
+   "hexes": 19192,
+   "buildings": 1635021,
+   "households": 3302147.537488057,
+   "floors_known_share": 0.008404785014993692,
+   "rera_points": 4,
+   "societies": 2153,
+   "worship": 4073
+  },
+  "chennai": {
+   "hexes": 13483,
+   "buildings": 1583112,
+   "households": 2675250.779920484,
+   "floors_known_share": 0.005425389991358792,
+   "rera_points": 1687,
+   "societies": 1510,
+   "worship": 4156
+  },
+  "hyderabad": {
+   "hexes": 21650,
+   "buildings": 1704016,
+   "households": 2253909.9535469254,
+   "floors_known_share": 0.0010598492032938658,
+   "rera_points": 0,
+   "societies": 1279,
+   "worship": 4318
+  }
+ },
+ "method": "H3 resolution 9 (0.105 km2). Households = WorldPop 2020 pixel households x Census 2011 district household size, allocated to buildings by footprint area share within the pixel, then summed by hexagon (dasymetric; directional). hh_res excludes buildings whose Overture class is non-residential. Floors are unknown for over 99% of buildings and are not used. Counts of worship places, transit, stays, societies (Overture apartment/service apartment/property management), electronics and grocery outlets are Overture places 2026-10-21; RERA points are validated project coordinates (MH, TN)."
+}

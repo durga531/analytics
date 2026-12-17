@@ -1,0 +1,2168 @@
+{
+ "built_utc": "2026-11-04T20:49:52.100757+00:00",
+ "india": {
+  "districts": 780,
+  "pop2020": 1375838406.6763566,
+  "hh2020_est": 282387831.8387439,
+  "affluent_hh": 59033481.20666367,
+  "lfr_stores": 4627,
+  "phonepe_txn_amount_ttm": 168308490248736.12,
+  "phonepe_value_delta_ttm": 24398913373643.355,
+  "vahan_car_ttm": 4915401.0,
+  "vahan_car_delta_ttm": 852408.0,
+  "ladder_q1_hh": 54949069.63766384,
+  "ladder_q2_hh": 54667200.250098564,
+  "ladder_q3_hh": 54982446.76101302,
+  "ladder_q4_hh": 56312135.743870206,
+  "ladder_q5_hh": 59033481.20666367,
+  "ladder_q1_share": 0.19628570055757474,
+  "ladder_q2_share": 0.1952788239977201,
+  "ladder_q3_share": 0.1964049282730282,
+  "ladder_q4_share": 0.20115476180514888,
+  "ladder_q5_share": 0.210875785366528,
+  "built_s_2015": 32326786482.0,
+  "built_s_2020": 38198939039.0,
+  "built_s_2025": 42363449813.0,
+  "built_v_2020": 161399626866.0,
+  "built_core_add_km2": 691.228801,
+  "built_core_growth": 0.045619297216096456,
+  "built_s_2020_km2": 38198.939039,
+  "built_add_2015_20_km2": 5872.152557,
+  "built_growth_2015_20": 0.18164974610976858,
+  "built_growth_2020_25_proj": 0.10902163459954095,
+  "built_height_m": 4.225238473278425,
+  "built_m2_per_hh": 135.27119348688262,
+  "built_add_m2_per_hh": 20.794637356588584,
+  "area_sqkm": 3179030.4400000004,
+  "built_share_of_area": 0.012015908548205029,
+  "pl_agri": 24672,
+  "pl_agri_per_lakh_hh": 8.736920369178234,
+  "pl_apparel_jewellery": 188974,
+  "pl_apparel_jewellery_per_lakh_hh": 66.92002228619845,
+  "pl_auto": 167095,
+  "pl_auto_per_lakh_hh": 59.17216719713996,
+  "pl_bfsi": 281582,
+  "pl_bfsi_per_lakh_hh": 99.71463648646018,
+  "pl_building_materials": 59717,
+  "pl_building_materials_per_lakh_hh": 21.147157655893995,
+  "pl_construction_pro": 51532,
+  "pl_construction_pro_per_lakh_hh": 18.248661659553047,
+  "pl_durables_electronics": 113828,
+  "pl_durables_electronics_per_lakh_hh": 40.30910229340224,
+  "pl_education": 292730,
+  "pl_education_per_lakh_hh": 103.66239865716378,
+  "pl_grocery_fmcg": 99099,
+  "pl_grocery_fmcg_per_lakh_hh": 35.09322599161778,
+  "pl_health": 233489,
+  "pl_health_per_lakh_hh": 82.68380350514985,
+  "pl_home_furnishing": 39438,
+  "pl_home_furnishing_per_lakh_hh": 13.965899218533204,
+  "pl_hospitality": 397470,
+  "pl_hospitality_per_lakh_hh": 140.75323196892322,
+  "pl_leisure_personal": 116935,
+  "pl_leisure_personal_per_lakh_hh": 41.40936216641768,
+  "pl_logistics_industrial": 36584,
+  "pl_logistics_industrial_per_lakh_hh": 12.955232441067468,
+  "pl_realestate": 121404,
+  "pl_realestate_per_lakh_hh": 42.991937439190764,
+  "pl_two_wheeler": 30791,
+  "pl_two_wheeler_per_lakh_hh": 10.903798439014553,
+  "pl_total": 2255340,
+  "pl_total_per_lakh_hh": 798.6675577749044,
+  "archetype_hh": {
+   "Dense rural mass": 75680570.66780932,
+   "Frontier, lighting up": 937610.3320212351,
+   "Large urban": 50903972.41397466,
+   "Metro core": 21520855.083406974,
+   "Rising regional": 72354396.91628683,
+   "Sparse frontier": 2140405.3317204583,
+   "Transitional rural": 58850021.09352445
+  },
+  "archetype_upper_hh": {
+   "Dense rural mass": 3435212.156567466,
+   "Frontier, lighting up": 68542.8907350227,
+   "Large urban": 22387557.885234125,
+   "Metro core": 17876696.35904475,
+   "Rising regional": 12044156.86784773,
+   "Sparse frontier": 69244.02293935097,
+   "Transitional rural": 3152071.024295229
+  },
+  "archetype_phonepe_delta": {
+   "Dense rural mass": 3990023599011.7466,
+   "Frontier, lighting up": 56921003526.5049,
+   "Large urban": 5214605476651.067,
+   "Metro core": 3258270295435.918,
+   "Rising regional": 7328030443623.147,
+   "Sparse frontier": 97457561862.9143,
+   "Transitional rural": 4453669145389.951
+  },
+  "archetype_car_delta": {
+   "Dense rural mass": 85025.0,
+   "Frontier, lighting up": 4289.0,
+   "Large urban": 249771.0,
+   "Metro core": 128504.0,
+   "Rising regional": 283855.0,
+   "Sparse frontier": 2373.0,
+   "Transitional rural": 98591.0
+  }
+ },
+ "archetypes": {
+  "Large urban": {
+   "districts": 83,
+   "households": 50903972.41397466,
+   "upper_wealth_hh": 22387557.885234125,
+   "urban_share": 0.575308197540297,
+   "rwi": 0.6171825469720973,
+   "q5_share": 0.4009892595956974,
+   "nl_growth": 0.3512249368367206,
+   "density": 904.456380254589,
+   "examples": [
+    "Pune",
+    "North Twenty-four Parganas",
+    "Surat",
+    "Hugli",
+    "Jaipur"
+   ],
+   "centroid_z": {
+    "urban_hh_share_2011": 1.7292056162723168,
+    "rwi_mean": 1.4921964593329844,
+    "density_2020": 0.683285694416785,
+    "nonfarm_worker_share_2011": 1.4059414228459013,
+    "ladder_q5_share": 1.4570555148280488,
+    "nl_growth_2019_2023": -0.00581464837507767,
+    "msme_density": 0.8434841737553644,
+    "hh2020_est": 0.5820632109844504
+   }
+  },
+  "Transitional rural": {
+   "districts": 232,
+   "households": 58850021.093524456,
+   "upper_wealth_hh": 3152071.0242952285,
+   "urban_share": 0.14788092460754523,
+   "rwi": -0.07632676257753848,
+   "q5_share": 0.04229642981563848,
+   "nl_growth": 0.3042850489953829,
+   "density": 261.45038295670247,
+   "examples": [
+    "Nanded",
+    "Yavatmal",
+    "Mayurbhanj",
+    "Buldhana",
+    "Beed"
+   ],
+   "centroid_z": {
+    "urban_hh_share_2011": -0.46363002874737397,
+    "rwi_mean": -0.6057212939143449,
+    "density_2020": -0.32151296653578776,
+    "nonfarm_worker_share_2011": -0.46348630820085496,
+    "ladder_q5_share": -0.48911307144167454,
+    "nl_growth_2019_2023": -0.1983166548300533,
+    "msme_density": -0.178926145671497,
+    "hh2020_est": -0.005795088731130288
+   }
+  },
+  "Dense rural mass": {
+   "districts": 144,
+   "households": 75680570.66780934,
+   "upper_wealth_hh": 3435212.156567466,
+   "urban_share": 0.10934036475832334,
+   "rwi": -0.022462030939132765,
+   "q5_share": 0.03240679006035343,
+   "nl_growth": 0.17963631912982758,
+   "density": 951.9417576983826,
+   "examples": [
+    "South 24parganas",
+    "Murshidabad",
+    "Nadia",
+    "Purba Medinipur",
+    "Purba Champaran"
+   ],
+   "centroid_z": {
+    "urban_hh_share_2011": -0.607452315392263,
+    "rwi_mean": -0.4067347762253989,
+    "density_2020": 0.6575939944151609,
+    "nonfarm_worker_share_2011": -0.8149573148459747,
+    "ladder_q5_share": -0.5389230436612804,
+    "nl_growth_2019_2023": -0.5935456857761016,
+    "msme_density": -0.9590046780661563,
+    "hh2020_est": 0.5756840451983202
+   }
+  },
+  "Frontier, lighting up": {
+   "districts": 16,
+   "households": 937610.3320212353,
+   "upper_wealth_hh": 68542.8907350227,
+   "urban_share": 0.16001751834994443,
+   "rwi": -0.1596132621743073,
+   "q5_share": 0.0,
+   "nl_growth": 1.7438943001409912,
+   "density": 25.436081244300503,
+   "examples": [
+    "Garhwa",
+    "Balotra",
+    "Wayanad",
+    "Shupiyan",
+    "Leh"
+   ],
+   "centroid_z": {
+    "urban_hh_share_2011": -0.3054210185143533,
+    "rwi_mean": -0.7277189459317372,
+    "density_2020": -2.08320685320965,
+    "nonfarm_worker_share_2011": -0.007989265158500144,
+    "ladder_q5_share": -0.5655858703935421,
+    "nl_growth_2019_2023": 4.2405250669035865,
+    "msme_density": 0.20245265160449527,
+    "hh2020_est": -2.0634201232855185
+   }
+  },
+  "Metro core": {
+   "districts": 28,
+   "households": 21520855.083406974,
+   "upper_wealth_hh": 17876696.359044746,
+   "urban_share": 0.8616124446594512,
+   "rwi": 1.1014119228549926,
+   "q5_share": 0.8757626427772234,
+   "nl_growth": 0.23207239712359984,
+   "density": 7673.385491744788,
+   "examples": [
+    "Bengaluru (Urban)",
+    "Mumbai Suburban",
+    "Thane",
+    "Ahmadabad",
+    "Chennai"
+   ],
+   "centroid_z": {
+    "urban_hh_share_2011": 1.9002820234998723,
+    "rwi_mean": 2.867040981993924,
+    "density_2020": 2.48991237490594,
+    "nonfarm_worker_share_2011": 2.6815576246361617,
+    "ladder_q5_share": 3.6486758861385544,
+    "nl_growth_2019_2023": -0.25531793370420147,
+    "msme_density": 1.2766021904507099,
+    "hh2020_est": 0.6599018765071174
+   }
+  },
+  "Sparse frontier": {
+   "districts": 77,
+   "households": 2140405.3317204593,
+   "upper_wealth_hh": 69244.02293935098,
+   "urban_share": 0.1272383170767215,
+   "rwi": -0.23398059759518886,
+   "q5_share": 0.005967752926390668,
+   "nl_growth": 0.41568921597001207,
+   "density": 58.74733061520567,
+   "examples": [
+    "Jaisalmer",
+    "Deogarh",
+    "Uttarkashi",
+    "Mulugu",
+    "Dakshin Bastar Dantewara"
+   ],
+   "centroid_z": {
+    "urban_hh_share_2011": -0.5470525347261687,
+    "rwi_mean": -0.9467227941511479,
+    "density_2020": -1.6316407286552015,
+    "nonfarm_worker_share_2011": -0.38209556870312816,
+    "ladder_q5_share": -0.5347858226178456,
+    "nl_growth_2019_2023": 0.11528892438174097,
+    "msme_density": -0.5590746704356293,
+    "hh2020_est": -2.0129003468671174
+   }
+  },
+  "Rising regional": {
+   "districts": 197,
+   "households": 72354396.91628683,
+   "upper_wealth_hh": 12044156.86784773,
+   "urban_share": 0.2875910228548475,
+   "rwi": 0.24665981527373848,
+   "q5_share": 0.14865248640195639,
+   "nl_growth": 0.4681244459941445,
+   "density": 422.3326324489509,
+   "examples": [
+    "Nashik",
+    "Patna",
+    "Belagavi",
+    "Ahilyanagar",
+    "Jalgaon"
+   ],
+   "centroid_z": {
+    "urban_hh_share_2011": 0.23001583120519167,
+    "rwi_mean": 0.40359823669372563,
+    "density_2020": 0.06312111504754232,
+    "nonfarm_worker_share_2011": 0.3180462552643303,
+    "ladder_q5_share": 0.09242893698962472,
+    "nl_growth_2019_2023": 0.3166797582910082,
+    "msme_density": 0.576969537466347,
+    "hh2020_est": 0.20134775484512976
+   }
+  }
+ },
+ "archetype_features": [
+  "urban_hh_share_2011",
+  "rwi_mean",
+  "density_2020",
+  "nonfarm_worker_share_2011",
+  "ladder_q5_share",
+  "nl_growth_2019_2023",
+  "msme_density",
+  "hh2020_est"
+ ],
+ "lenses": {
+  "mass": {
+   "name": "Market mass",
+   "question": "How much demand sits here?",
+   "min_inputs": 3,
+   "category": false,
+   "covered_districts": 777,
+   "inputs": [
+    {
+     "id": "hh2020_est",
+     "dir": 1,
+     "label": "Households (est. 2020)",
+     "source": "WorldPop 2020 / Census 2011 household size",
+     "vintage": "2020",
+     "cls": "directional"
+    },
+    {
+     "id": "affluent_hh",
+     "dir": 1,
+     "label": "Upper-wealth households (proxy)",
+     "source": "Meta RWI 2021 x WorldPop 2020",
+     "vintage": "2021",
+     "cls": "directional"
+    },
+    {
+     "id": "urban_hh_share_2011",
+     "dir": 1,
+     "label": "Urban population share",
+     "source": "Census 2011 PCA via SHRUG (towns)",
+     "vintage": "2011",
+     "cls": "reported"
+    },
+    {
+     "id": "density_2020",
+     "dir": 1,
+     "label": "Population density",
+     "source": "WorldPop 2020 / Spatial India area",
+     "vintage": "2020",
+     "cls": "calculated"
+    }
+   ]
+  },
+  "premium": {
+   "name": "Premium propensity",
+   "question": "How premium can the offer be?",
+   "min_inputs": 4,
+   "category": false,
+   "covered_districts": 762,
+   "inputs": [
+    {
+     "id": "rwi_mean",
+     "dir": 1,
+     "label": "Relative wealth index",
+     "source": "Meta / CEGA RWI",
+     "vintage": "2021",
+     "cls": "model estimate"
+    },
+    {
+     "id": "hl12_total_car_share",
+     "dir": 1,
+     "label": "Households with a car",
+     "source": "Census 2011 HL-12",
+     "vintage": "2011",
+     "cls": "reported"
+    },
+    {
+     "id": "secc_urban_ac1",
+     "dir": 1,
+     "label": "Urban households with AC",
+     "source": "SECC 2011-12 via SHRUG",
+     "vintage": "2012",
+     "cls": "reported"
+    },
+    {
+     "id": "secc_urban_ed_grad_share",
+     "dir": 1,
+     "label": "Urban households with a graduate",
+     "source": "SECC 2011-12 via SHRUG",
+     "vintage": "2012",
+     "cls": "reported"
+    },
+    {
+     "id": "rbi_credit_per_capita",
+     "dir": 1,
+     "label": "Bank credit per capita",
+     "source": "RBI BSR-1",
+     "vintage": "2026",
+     "cls": "reported"
+    },
+    {
+     "id": "ookla_fixed_devices_per_1000_hh",
+     "dir": 1,
+     "label": "Fixed-broadband devices per 1,000 HH",
+     "source": "Ookla open data Q3 2026",
+     "vintage": "2026",
+     "cls": "directional"
+    }
+   ]
+  },
+  "growth": {
+   "name": "Growth engine",
+   "question": "Where is activity accelerating?",
+   "min_inputs": 4,
+   "category": false,
+   "covered_districts": 775,
+   "inputs": [
+    {
+     "id": "phonepe_value_growth_ttm",
+     "dir": 1,
+     "label": "PhonePe value growth, trailing year",
+     "source": "PhonePe Pulse",
+     "vintage": "2026Q2",
+     "cls": "calculated"
+    },
+    {
+     "id": "vahan_car_yoy",
+     "dir": 1,
+     "label": "Car registrations y/y",
+     "source": "VAHAN via India Data Portal",
+     "vintage": "2026-09",
+     "cls": "calculated"
+    },
+    {
+     "id": "vahan_2w_yoy",
+     "dir": 1,
+     "label": "Two-wheeler registrations y/y",
+     "source": "VAHAN via India Data Portal",
+     "vintage": "2026-09",
+     "cls": "calculated"
+    },
+    {
+     "id": "nl_growth_2019_2023",
+     "dir": 1,
+     "label": "Night-light growth 2019-23",
+     "source": "VIIRS via SHRUG",
+     "vintage": "2023",
+     "cls": "calculated"
+    },
+    {
+     "id": "rbi_growth_1yr",
+     "dir": 1,
+     "label": "Bank credit growth, 1 year",
+     "source": "RBI BSR-1",
+     "vintage": "2026",
+     "cls": "reported"
+    },
+    {
+     "id": "msme_density",
+     "dir": 1,
+     "label": "MSMEs per 1,000 people",
+     "source": "Udyam",
+     "vintage": "2026",
+     "cls": "reported"
+    }
+   ]
+  },
+  "structure": {
+   "name": "Economic structure",
+   "question": "What kind of economy is it?",
+   "min_inputs": 4,
+   "category": false,
+   "covered_districts": 766,
+   "inputs": [
+    {
+     "id": "urban_hh_share_2011",
+     "dir": 1,
+     "label": "Urban population share",
+     "source": "Census 2011 PCA via SHRUG (towns)",
+     "vintage": "2011",
+     "cls": "reported"
+    },
+    {
+     "id": "nonfarm_worker_share_2011",
+     "dir": 1,
+     "label": "Non-farm worker share (male)",
+     "source": "Census 2011",
+     "vintage": "2011",
+     "cls": "reported"
+    },
+    {
+     "id": "nonfarm_jobs_per_1000",
+     "dir": 1,
+     "label": "Non-farm jobs per 1,000 people",
+     "source": "Economic Census 2013 via SHRUG",
+     "vintage": "2013",
+     "cls": "calculated"
+    },
+    {
+     "id": "manuf_share_ec13",
+     "dir": 1,
+     "label": "Manufacturing share of non-farm jobs",
+     "source": "Economic Census 2013 via SHRUG",
+     "vintage": "2013",
+     "cls": "calculated"
+    },
+    {
+     "id": "msme_pct_manufacturing",
+     "dir": 1,
+     "label": "Manufacturing share of MSMEs",
+     "source": "Udyam",
+     "vintage": "2026",
+     "cls": "reported"
+    },
+    {
+     "id": "cultivator_share_2011",
+     "dir": -1,
+     "label": "Cultivator share of workers (male)",
+     "source": "Census 2011",
+     "vintage": "2011",
+     "cls": "reported"
+    }
+   ]
+  },
+  "ladder": {
+   "name": "Wealth ladder",
+   "question": "How are households distributed by wealth band?",
+   "min_inputs": 4,
+   "category": false,
+   "covered_districts": 777,
+   "inputs": [
+    {
+     "id": "ladder_q5_share",
+     "dir": 1,
+     "label": "Households in top wealth quintile",
+     "source": "Meta RWI 2021 x WorldPop 2020",
+     "vintage": "2021",
+     "cls": "model estimate"
+    },
+    {
+     "id": "ladder_q4_share",
+     "dir": 1,
+     "label": "Households in fourth quintile",
+     "source": "Meta RWI 2021 x WorldPop 2020",
+     "vintage": "2021",
+     "cls": "model estimate"
+    },
+    {
+     "id": "top_asset_hh_share_2011",
+     "dir": 1,
+     "label": "HH with TV, computer, phone and vehicle",
+     "source": "Census 2011 HL-12",
+     "vintage": "2011",
+     "cls": "reported"
+    },
+    {
+     "id": "no_asset_hh_share_2011",
+     "dir": -1,
+     "label": "HH with none of the assets",
+     "source": "Census 2011 HL-12",
+     "vintage": "2011",
+     "cls": "reported"
+    },
+    {
+     "id": "census2011_literacy_rate",
+     "dir": 1,
+     "label": "Literacy rate",
+     "source": "Census 2011",
+     "vintage": "2011",
+     "cls": "reported"
+    },
+    {
+     "id": "mpi_h_2019_21_share",
+     "dir": -1,
+     "label": "Multidimensional poverty headcount",
+     "source": "NITI Aayog National MPI 2023 (NFHS-5)",
+     "vintage": "2019-21",
+     "cls": "reported"
+    }
+   ]
+  },
+  "cat_durables": {
+   "name": "Consumer durables",
+   "question": "Where do white goods and electronics sell?",
+   "min_inputs": 4,
+   "category": true,
+   "covered_districts": 691,
+   "inputs": [
+    {
+     "id": "secc_urban_refrig1",
+     "dir": 1,
+     "label": "Urban HH with refrigerator",
+     "source": "SECC 2011-12 via SHRUG",
+     "vintage": "2012",
+     "cls": "reported"
+    },
+    {
+     "id": "secc_urban_ac1",
+     "dir": 1,
+     "label": "Urban HH with AC",
+     "source": "SECC 2011-12 via SHRUG",
+     "vintage": "2012",
+     "cls": "reported"
+    },
+    {
+     "id": "secc_urban_wash_mac1",
+     "dir": 1,
+     "label": "Urban HH with washing machine",
+     "source": "SECC 2011-12 via SHRUG",
+     "vintage": "2012",
+     "cls": "reported"
+    },
+    {
+     "id": "nfhs5_electricity",
+     "dir": 1,
+     "label": "Households with electricity",
+     "source": "NFHS-5",
+     "vintage": "2019-21",
+     "cls": "reported"
+    },
+    {
+     "id": "ladder_q5_share",
+     "dir": 1,
+     "label": "Households in top wealth quintile",
+     "source": "Meta RWI 2021 x WorldPop 2020",
+     "vintage": "2021",
+     "cls": "model estimate"
+    },
+    {
+     "id": "pl_durables_electronics_per_lakh_hh",
+     "dir": 1,
+     "label": "Electronics and appliance outlets per lakh HH",
+     "source": "Overture places 2026-10",
+     "vintage": "2026",
+     "cls": "directional"
+    }
+   ]
+  },
+  "cat_mobility": {
+   "name": "Mobility and auto",
+   "question": "Where are vehicles being bought?",
+   "min_inputs": 4,
+   "category": true,
+   "covered_districts": 746,
+   "inputs": [
+    {
+     "id": "vahan_car_per_1000_hh",
+     "dir": 1,
+     "label": "Cars registered per 1,000 HH (TTM)",
+     "source": "VAHAN via India Data Portal",
+     "vintage": "2026-09",
+     "cls": "directional"
+    },
+    {
+     "id": "vahan_2w_per_1000_hh",
+     "dir": 1,
+     "label": "Two-wheelers per 1,000 HH (TTM)",
+     "source": "VAHAN via India Data Portal",
+     "vintage": "2026-09",
+     "cls": "directional"
+    },
+    {
+     "id": "vahan_ev_share_ttm",
+     "dir": 1,
+     "label": "EV share of registrations",
+     "source": "VAHAN fuel table",
+     "vintage": "2026-09",
+     "cls": "reported"
+    },
+    {
+     "id": "car_velocity",
+     "dir": 1,
+     "label": "Car market velocity vs 2011 stock",
+     "source": "VAHAN, Census 2011",
+     "vintage": "2026",
+     "cls": "directional"
+    },
+    {
+     "id": "nh4_km_per_1000km2",
+     "dir": 1,
+     "label": "Four-lane highway km per 1,000 km2",
+     "source": "MoRTH",
+     "vintage": "2024",
+     "cls": "calculated"
+    }
+   ]
+  },
+  "cat_digital": {
+   "name": "Digital and fintech",
+   "question": "Where is digital consumption deepest?",
+   "min_inputs": 4,
+   "category": true,
+   "covered_districts": 770,
+   "inputs": [
+    {
+     "id": "phonepe_amount_per_capita_ttm",
+     "dir": 1,
+     "label": "PhonePe value per capita (TTM)",
+     "source": "PhonePe Pulse",
+     "vintage": "2026Q2",
+     "cls": "calculated"
+    },
+    {
+     "id": "ookla_fixed_devices_per_1000_hh",
+     "dir": 1,
+     "label": "Fixed-broadband devices per 1,000 HH",
+     "source": "Ookla open data Q3 2026",
+     "vintage": "2026",
+     "cls": "directional"
+    },
+    {
+     "id": "ookla_mobile_down_mbps",
+     "dir": 1,
+     "label": "Mobile download Mbps",
+     "source": "Ookla open data Q3 2026",
+     "vintage": "2026",
+     "cls": "reported"
+    },
+    {
+     "id": "ookla_fixed_device_growth_2022_2026",
+     "dir": 1,
+     "label": "Broadband device growth 2022-26",
+     "source": "Ookla open data",
+     "vintage": "2026",
+     "cls": "calculated"
+    },
+    {
+     "id": "phonepe_value_growth_ttm",
+     "dir": 1,
+     "label": "PhonePe value growth, trailing year",
+     "source": "PhonePe Pulse",
+     "vintage": "2026Q2",
+     "cls": "calculated"
+    }
+   ]
+  },
+  "cat_build": {
+   "name": "Housing and building materials",
+   "question": "Where is the built environment expanding?",
+   "min_inputs": 6,
+   "category": true,
+   "covered_districts": 777,
+   "inputs": [
+    {
+     "id": "nl_growth_2019_2023",
+     "dir": 1,
+     "label": "Night-light growth 2019-23",
+     "source": "VIIRS via SHRUG",
+     "vintage": "2023",
+     "cls": "calculated"
+    },
+    {
+     "id": "rbi_growth_5yr",
+     "dir": 1,
+     "label": "Bank credit growth, 5 years",
+     "source": "RBI BSR-1",
+     "vintage": "2026",
+     "cls": "reported"
+    },
+    {
+     "id": "rbi_pct_personal",
+     "dir": 1,
+     "label": "Personal loans share of credit",
+     "source": "RBI BSR-1",
+     "vintage": "2026",
+     "cls": "reported"
+    },
+    {
+     "id": "msme_density",
+     "dir": 1,
+     "label": "MSMEs per 1,000 people",
+     "source": "Udyam",
+     "vintage": "2026",
+     "cls": "reported"
+    },
+    {
+     "id": "urban_hh_share_2011",
+     "dir": 1,
+     "label": "Urban population share",
+     "source": "Census 2011 PCA via SHRUG (towns)",
+     "vintage": "2011",
+     "cls": "reported"
+    },
+    {
+     "id": "nfhs5_sanitation",
+     "dir": 1,
+     "label": "Improved sanitation",
+     "source": "NFHS-5",
+     "vintage": "2019-21",
+     "cls": "reported"
+    },
+    {
+     "id": "clim_paint_window_months",
+     "dir": 1,
+     "label": "Dry, mild months for exterior work",
+     "source": "NASA POWER MERRA-2 monthly, 1991-2020 reference",
+     "vintage": "1991-2020",
+     "cls": "directional"
+    },
+    {
+     "id": "built_core_add_km2",
+     "dir": 1,
+     "label": "Built-up added inside already-built cells, 2015-20 (km2)",
+     "source": "GHSL R2023A built-up surface (JRC), cells >=5% built in 2015",
+     "vintage": "2020",
+     "cls": "directional"
+    },
+    {
+     "id": "pl_building_materials_per_lakh_hh",
+     "dir": 1,
+     "label": "Building-material, paint and hardware outlets per lakh HH",
+     "source": "Overture places 2026-10",
+     "vintage": "2026",
+     "cls": "directional"
+    }
+   ]
+  },
+  "cat_realestate": {
+   "name": "Real estate and construction",
+   "question": "Where is new housing stock being built, and how tall?",
+   "min_inputs": 6,
+   "category": true,
+   "covered_districts": 774,
+   "inputs": [
+    {
+     "id": "built_core_add_km2",
+     "dir": 1,
+     "label": "Built-up added inside already-built cells, 2015-20 (km2)",
+     "source": "GHSL R2023A built-up surface (JRC), cells >=5% built in 2015",
+     "vintage": "2020",
+     "cls": "directional"
+    },
+    {
+     "id": "built_core_growth",
+     "dir": 1,
+     "label": "Growth of already-built cells, 2015-20",
+     "source": "GHSL R2023A built-up surface (JRC), cells >=5% built in 2015",
+     "vintage": "2020",
+     "cls": "directional"
+    },
+    {
+     "id": "built_height_m",
+     "dir": 1,
+     "label": "Average building height proxy (volume / surface)",
+     "source": "GHSL R2023A built-up volume and surface",
+     "vintage": "2020",
+     "cls": "calculated"
+    },
+    {
+     "id": "nl_growth_2019_2023",
+     "dir": 1,
+     "label": "Night-light growth 2019-23",
+     "source": "VIIRS via SHRUG",
+     "vintage": "2023",
+     "cls": "calculated"
+    },
+    {
+     "id": "pl_realestate_per_lakh_hh",
+     "dir": 1,
+     "label": "Real-estate developers, agents, apartments per lakh HH",
+     "source": "Overture places 2026-10",
+     "vintage": "2026",
+     "cls": "directional"
+    },
+    {
+     "id": "pl_construction_pro_per_lakh_hh",
+     "dir": 1,
+     "label": "Architects, interior designers, contractors per lakh HH",
+     "source": "Overture places 2026-10",
+     "vintage": "2026",
+     "cls": "directional"
+    },
+    {
+     "id": "rbi_pct_personal",
+     "dir": 1,
+     "label": "Personal loans share of credit",
+     "source": "RBI BSR-1",
+     "vintage": "2026",
+     "cls": "reported"
+    },
+    {
+     "id": "hpi_yoy",
+     "dir": 1,
+     "label": "House price index y/y (RESIDEX city, 50 cities only)",
+     "source": "NHB RESIDEX HPI at assessment prices",
+     "vintage": "Jun 2026",
+     "cls": "reported"
+    }
+   ]
+  },
+  "cat_health": {
+   "name": "Health and wellness",
+   "question": "Where is paid healthcare demand forming?",
+   "min_inputs": 4,
+   "category": true,
+   "covered_districts": 777,
+   "inputs": [
+    {
+     "id": "nfhs5_health_insurance",
+     "dir": 1,
+     "label": "Households with health insurance",
+     "source": "NFHS-5",
+     "vintage": "2019-21",
+     "cls": "reported"
+    },
+    {
+     "id": "nfhs5_male_diabetes",
+     "dir": 1,
+     "label": "Male diabetes prevalence",
+     "source": "NFHS-5",
+     "vintage": "2019-21",
+     "cls": "reported"
+    },
+    {
+     "id": "nfhs5_male_hypertension",
+     "dir": 1,
+     "label": "Male hypertension prevalence",
+     "source": "NFHS-5",
+     "vintage": "2019-21",
+     "cls": "reported"
+    },
+    {
+     "id": "nfhs5_csection",
+     "dir": 1,
+     "label": "C-section rate",
+     "source": "NFHS-5",
+     "vintage": "2019-21",
+     "cls": "reported"
+    },
+    {
+     "id": "hospitals_per_lakh_2011",
+     "dir": 1,
+     "label": "Hospitals per lakh (towns)",
+     "source": "Town Amenities 2011",
+     "vintage": "2011",
+     "cls": "calculated"
+    },
+    {
+     "id": "blood_banks_per_lakh",
+     "dir": 1,
+     "label": "Blood banks per lakh",
+     "source": "eRaktKosh",
+     "vintage": "2024",
+     "cls": "reported"
+    }
+   ]
+  },
+  "cat_bfsi": {
+   "name": "Banking and credit",
+   "question": "Where is formal finance deep and growing?",
+   "min_inputs": 4,
+   "category": true,
+   "covered_districts": 776,
+   "inputs": [
+    {
+     "id": "rbi_credit_per_capita",
+     "dir": 1,
+     "label": "Bank credit per capita",
+     "source": "RBI BSR-1",
+     "vintage": "2026",
+     "cls": "reported"
+    },
+    {
+     "id": "rbi_pct_personal",
+     "dir": 1,
+     "label": "Personal loans share of credit",
+     "source": "RBI BSR-1",
+     "vintage": "2026",
+     "cls": "reported"
+    },
+    {
+     "id": "rbi_growth_1yr",
+     "dir": 1,
+     "label": "Bank credit growth, 1 year",
+     "source": "RBI BSR-1",
+     "vintage": "2026",
+     "cls": "reported"
+    },
+    {
+     "id": "hl12_total_households_banking_share",
+     "dir": 1,
+     "label": "Households using banking",
+     "source": "Census 2011 HL-12",
+     "vintage": "2011",
+     "cls": "reported"
+    },
+    {
+     "id": "nfhs5_health_insurance",
+     "dir": 1,
+     "label": "Households with health insurance",
+     "source": "NFHS-5",
+     "vintage": "2019-21",
+     "cls": "reported"
+    },
+    {
+     "id": "phonepe_amount_per_capita_ttm",
+     "dir": 1,
+     "label": "PhonePe value per capita (TTM)",
+     "source": "PhonePe Pulse",
+     "vintage": "2026Q2",
+     "cls": "calculated"
+    }
+   ]
+  },
+  "cat_rural": {
+   "name": "Rural and agri inputs",
+   "question": "Where does farm income support demand?",
+   "min_inputs": 4,
+   "category": true,
+   "covered_districts": 752,
+   "inputs": [
+    {
+     "id": "ag_avg_holding",
+     "dir": 1,
+     "label": "Average holding size",
+     "source": "Agricultural Census 2015-16",
+     "vintage": "2015-16",
+     "cls": "reported"
+    },
+    {
+     "id": "ag_intensity",
+     "dir": 1,
+     "label": "Cropping intensity",
+     "source": "Agricultural Census 2015-16",
+     "vintage": "2015-16",
+     "cls": "reported"
+    },
+    {
+     "id": "secc_rural_kisan_cc",
+     "dir": 1,
+     "label": "Rural HH with Kisan credit card > Rs 50k",
+     "source": "SECC 2011-12 via SHRUG",
+     "vintage": "2012",
+     "cls": "reported"
+    },
+    {
+     "id": "secc_rural_inc_10k_plus_share",
+     "dir": 1,
+     "label": "Rural HH with earner > Rs 10k/month",
+     "source": "SECC 2011-12 via SHRUG",
+     "vintage": "2012",
+     "cls": "reported"
+    },
+    {
+     "id": "rbi_pct_agriculture",
+     "dir": 1,
+     "label": "Agriculture share of bank credit",
+     "source": "RBI BSR-1",
+     "vintage": "2026",
+     "cls": "reported"
+    },
+    {
+     "id": "cvi_mgnrega_days",
+     "dir": -1,
+     "label": "MGNREGA days per household (distress)",
+     "source": "Climate Vulnerability Index",
+     "vintage": "2021",
+     "cls": "reported"
+    }
+   ]
+  },
+  "cat_cooling": {
+   "name": "Cooling, comfort and beverages",
+   "question": "Where does heat and humidity drive demand?",
+   "min_inputs": 4,
+   "category": true,
+   "covered_districts": 777,
+   "inputs": [
+    {
+     "id": "clim_cdd24",
+     "dir": 1,
+     "label": "Cooling degree-days (base 24\u00b0C)",
+     "source": "NASA POWER MERRA-2 monthly, 1991-2020 reference",
+     "vintage": "1991-2020",
+     "cls": "model estimate"
+    },
+    {
+     "id": "clim_humid_heat_months",
+     "dir": 1,
+     "label": "Months with wet-bulb \u2265 24\u00b0C",
+     "source": "NASA POWER MERRA-2 monthly",
+     "vintage": "1991-2020",
+     "cls": "calculated"
+    },
+    {
+     "id": "clim_wetbulb_peak",
+     "dir": 1,
+     "label": "Peak monthly wet-bulb temperature",
+     "source": "NASA POWER MERRA-2 monthly",
+     "vintage": "1991-2020",
+     "cls": "model estimate"
+    },
+    {
+     "id": "nfhs5_electricity",
+     "dir": 1,
+     "label": "Households with electricity",
+     "source": "NFHS-5",
+     "vintage": "2019-21",
+     "cls": "reported"
+    },
+    {
+     "id": "ladder_q4_share",
+     "dir": 1,
+     "label": "Households in fourth quintile",
+     "source": "Meta RWI 2021 x WorldPop 2020",
+     "vintage": "2021",
+     "cls": "model estimate"
+    },
+    {
+     "id": "secc_urban_refrig1",
+     "dir": 1,
+     "label": "Urban HH with refrigerator",
+     "source": "SECC 2011-12 via SHRUG",
+     "vintage": "2012",
+     "cls": "reported"
+    }
+   ]
+  },
+  "infra": {
+   "name": "Reach and infrastructure",
+   "question": "How easy is it to serve?",
+   "min_inputs": 4,
+   "category": false,
+   "covered_districts": 780,
+   "inputs": [
+    {
+     "id": "nh4_km_per_1000km2",
+     "dir": 1,
+     "label": "Four-lane highway km per 1,000 km2",
+     "source": "MoRTH",
+     "vintage": "2024",
+     "cls": "calculated"
+    },
+    {
+     "id": "rail_stations_per_1000km2",
+     "dir": 1,
+     "label": "Railway stations per 1,000 km2",
+     "source": "Indian Railways",
+     "vintage": "2024",
+     "cls": "calculated"
+    },
+    {
+     "id": "density_2020",
+     "dir": 1,
+     "label": "Population density",
+     "source": "WorldPop 2020",
+     "vintage": "2020",
+     "cls": "calculated"
+    },
+    {
+     "id": "nfhs5_electricity",
+     "dir": 1,
+     "label": "Households with electricity",
+     "source": "NFHS-5",
+     "vintage": "2019-21",
+     "cls": "reported"
+    },
+    {
+     "id": "ookla_mobile_down_mbps",
+     "dir": 1,
+     "label": "Mobile download Mbps",
+     "source": "Ookla open data Q3 2026",
+     "vintage": "2026",
+     "cls": "reported"
+    },
+    {
+     "id": "km_to_lfr_popwt",
+     "dir": -1,
+     "label": "Km to nearest listed MT/RSS store",
+     "source": "LFR universe (MT/RSS), hand-verified Sep 2026",
+     "vintage": "2026",
+     "cls": "calculated"
+    }
+   ]
+  },
+  "risk": {
+   "name": "Operating risk",
+   "question": "What could go wrong here?",
+   "min_inputs": 5,
+   "category": false,
+   "covered_districts": 706,
+   "inputs": [
+    {
+     "id": "cvi_index",
+     "dir": 1,
+     "label": "Climate vulnerability index",
+     "source": "CVI 2021",
+     "vintage": "2021",
+     "cls": "reported"
+    },
+    {
+     "id": "cvi_mgnrega_days",
+     "dir": 1,
+     "label": "MGNREGA days per household",
+     "source": "CVI 2021",
+     "vintage": "2021",
+     "cls": "reported"
+    },
+    {
+     "id": "clim_t2m_2025_summer_anom",
+     "dir": 1,
+     "label": "Summer 2025 temperature anomaly vs 1991-2020",
+     "source": "NASA POWER MERRA-2 monthly",
+     "vintage": "2025",
+     "cls": "calculated"
+    },
+    {
+     "id": "cvi_yield_var",
+     "dir": 1,
+     "label": "Food-grain yield variability",
+     "source": "CVI 2021",
+     "vintage": "2021",
+     "cls": "reported"
+    },
+    {
+     "id": "ncrb_sll_safety_rate",
+     "dir": 1,
+     "label": "Safety-relevant crime rate",
+     "source": "NCRB 2022",
+     "vintage": "2022",
+     "cls": "reported"
+    },
+    {
+     "id": "njdg_pend_per_lakh",
+     "dir": 1,
+     "label": "Pending court cases per lakh",
+     "source": "NJDG 2024",
+     "vintage": "2024",
+     "cls": "reported"
+    },
+    {
+     "id": "nfhs5_stunting",
+     "dir": 1,
+     "label": "Child stunting",
+     "source": "NFHS-5",
+     "vintage": "2019-21",
+     "cls": "reported"
+    }
+   ]
+  }
+ },
+ "frame_note": "District-level public indicators from RBI (BSR-1), Udyam, NFHS-5, NCRB, CVI, MoRTH, Indian Railways, NJDG and Census 2011 PCA are read through the Spatial India cleaned district frame; the producers named are the sources. Climate from NASA POWER (MERRA-2) monthly at one point per district. MPI from NITI Aayog National MPI 2023, name-matched (705 of 709 districts). LFR universe hand-verified by the author, Sep 2026.",
+ "method": "Each lens is the mean of percentile ranks (among all 780 districts) of its inputs, computed only when at least min_inputs are present (at least two-thirds of the inputs, so no district is ranked on a thin subset). Supply-coverage measures (store gap, distance to a store) are shown as coverage, never inside a demand lens. All rates are fractions; VAHAN growth uses matched 12-month windows with a minimum prior-year base. Direction -1 inverts the rank. Archetypes: k-means (k=7) on standardised features, named by explicit centroid rules. Wealth ladder: households in each national population-weighted quintile of the Meta 2021 relative wealth index, summed over 1 km pixels. Growth pools: a district's share of the national absolute change (PhonePe trailing-year value, VAHAN trailing-year cars, night-light 2019-23).",
+ "level_lenses": {
+  "micro": {
+   "mass": {
+    "name": "Market mass",
+    "question": "How much demand sits here?",
+    "min_inputs": 2,
+    "category": false,
+    "inputs": [
+     {
+      "id": "hh2020_est",
+      "dir": 1,
+      "label": "Households (est. 2020)",
+      "source": "WorldPop 2020 / Census 2011 HH size",
+      "vintage": "2020",
+      "cls": "directional"
+     },
+     {
+      "id": "affluent_hh",
+      "dir": 1,
+      "label": "Upper-wealth households (proxy)",
+      "source": "Meta RWI 2021 x WorldPop 2020",
+      "vintage": "2021",
+      "cls": "directional"
+     },
+     {
+      "id": "density_2020",
+      "dir": 1,
+      "label": "Population density",
+      "source": "WorldPop 2020",
+      "vintage": "2020",
+      "cls": "calculated"
+     }
+    ]
+   },
+   "premium": {
+    "name": "Premium propensity",
+    "question": "How premium can the offer be?",
+    "min_inputs": 2,
+    "category": false,
+    "inputs": [
+     {
+      "id": "rwi_mean",
+      "dir": 1,
+      "label": "Relative wealth index",
+      "source": "Meta / CEGA RWI",
+      "vintage": "2021",
+      "cls": "model estimate"
+     },
+     {
+      "id": "hl12_car_share",
+      "dir": 1,
+      "label": "Households with a car",
+      "source": "Census 2011 HL-12 (sub-district)",
+      "vintage": "2011",
+      "cls": "reported"
+     },
+     {
+      "id": "ladder_q5_share",
+      "dir": 1,
+      "label": "Top wealth-band household share",
+      "source": "Meta RWI x WorldPop",
+      "vintage": "2021",
+      "cls": "model estimate"
+     },
+     {
+      "id": "hl12_computer_share",
+      "dir": 1,
+      "label": "Households with a computer",
+      "source": "Census 2011 HL-12",
+      "vintage": "2011",
+      "cls": "reported"
+     }
+    ]
+   },
+   "growth": {
+    "name": "Growth engine",
+    "question": "Where is activity accelerating?",
+    "min_inputs": 2,
+    "category": false,
+    "inputs": [
+     {
+      "id": "nl_growth_2019_2023",
+      "dir": 1,
+      "label": "Night-light growth 2019-23",
+      "source": "VIIRS via SHRUG",
+      "vintage": "2023",
+      "cls": "calculated"
+     },
+     {
+      "id": "nl_cagr_2015_2023",
+      "dir": 1,
+      "label": "Night-light CAGR 2015-23",
+      "source": "VIIRS via SHRUG",
+      "vintage": "2023",
+      "cls": "calculated"
+     },
+     {
+      "id": "built_core_growth",
+      "dir": 1,
+      "label": "Growth of already-built cells 2015-20",
+      "source": "GHSL R2023A (JRC), cells >=5% built in 2015",
+      "vintage": "2020",
+      "cls": "directional"
+     }
+    ]
+   },
+   "ladder": {
+    "name": "Wealth ladder",
+    "question": "How are households distributed by wealth band?",
+    "min_inputs": 2,
+    "category": false,
+    "inputs": [
+     {
+      "id": "ladder_q5_share",
+      "dir": 1,
+      "label": "Top wealth-band share",
+      "source": "Meta RWI x WorldPop",
+      "vintage": "2021",
+      "cls": "model estimate"
+     },
+     {
+      "id": "ladder_q4_share",
+      "dir": 1,
+      "label": "Fourth wealth-band share",
+      "source": "Meta RWI x WorldPop",
+      "vintage": "2021",
+      "cls": "model estimate"
+     },
+     {
+      "id": "hl12_none_of_assets_share",
+      "dir": -1,
+      "label": "Households with none of the listed assets",
+      "source": "Census 2011 HL-12",
+      "vintage": "2011",
+      "cls": "reported"
+     },
+     {
+      "id": "hl12_banking_share",
+      "dir": 1,
+      "label": "Households using banking",
+      "source": "Census 2011 HL-12",
+      "vintage": "2011",
+      "cls": "reported"
+     }
+    ]
+   },
+   "cat_durables": {
+    "name": "Consumer durables",
+    "question": "Where do white goods and electronics sell?",
+    "min_inputs": 2,
+    "category": true,
+    "inputs": [
+     {
+      "id": "hl12_television_share",
+      "dir": 1,
+      "label": "Households with a television",
+      "source": "Census 2011 HL-12",
+      "vintage": "2011",
+      "cls": "reported"
+     },
+     {
+      "id": "ladder_q5_share",
+      "dir": 1,
+      "label": "Top wealth-band share",
+      "source": "Meta RWI x WorldPop",
+      "vintage": "2021",
+      "cls": "model estimate"
+     },
+     {
+      "id": "anty_clean_energy_share",
+      "dir": 1,
+      "label": "Villages with clean cooking energy",
+      "source": "Mission Antyodaya via SHRUG",
+      "vintage": "2020",
+      "cls": "reported"
+     },
+     {
+      "id": "pl_durables_electronics_per_lakh_hh",
+      "dir": 1,
+      "label": "Electronics and appliance outlets per lakh HH",
+      "source": "Overture places 2026-10",
+      "vintage": "2026",
+      "cls": "directional"
+     }
+    ]
+   },
+   "cat_rural": {
+    "name": "Rural and agri inputs",
+    "question": "Where does farm income support demand?",
+    "min_inputs": 2,
+    "category": true,
+    "inputs": [
+     {
+      "id": "anty_nonfarm_share",
+      "dir": -1,
+      "label": "Non-farm share (inverted)",
+      "source": "Mission Antyodaya via SHRUG",
+      "vintage": "2020",
+      "cls": "reported"
+     },
+     {
+      "id": "anty_villages_market",
+      "dir": 1,
+      "label": "Villages with a market",
+      "source": "Mission Antyodaya via SHRUG",
+      "vintage": "2020",
+      "cls": "reported"
+     },
+     {
+      "id": "anty_piped_water_share",
+      "dir": 1,
+      "label": "Piped water",
+      "source": "Mission Antyodaya via SHRUG",
+      "vintage": "2020",
+      "cls": "reported"
+     },
+     {
+      "id": "pl_agri_per_lakh_hh",
+      "dir": 1,
+      "label": "Agri-input, tractor and dairy outlets per lakh HH",
+      "source": "Overture places 2026-10",
+      "vintage": "2026",
+      "cls": "directional"
+     }
+    ]
+   },
+   "cat_build": {
+    "name": "Housing and building materials",
+    "question": "Where is the built environment expanding?",
+    "min_inputs": 2,
+    "category": true,
+    "inputs": [
+     {
+      "id": "built_core_add_km2",
+      "dir": 1,
+      "label": "Built-up added inside already-built cells 2015-20 (km2)",
+      "source": "GHSL R2023A (JRC), cells >=5% built in 2015",
+      "vintage": "2020",
+      "cls": "directional"
+     },
+     {
+      "id": "built_core_growth",
+      "dir": 1,
+      "label": "Growth of already-built cells 2015-20",
+      "source": "GHSL R2023A (JRC)",
+      "vintage": "2020",
+      "cls": "directional"
+     },
+     {
+      "id": "pl_building_materials_per_lakh_hh",
+      "dir": 1,
+      "label": "Building-material, paint, hardware outlets per lakh HH",
+      "source": "Overture places 2026-10",
+      "vintage": "2026",
+      "cls": "directional"
+     },
+     {
+      "id": "nl_growth_2019_2023",
+      "dir": 1,
+      "label": "Night-light growth 2019-23",
+      "source": "VIIRS via SHRUG",
+      "vintage": "2023",
+      "cls": "calculated"
+     }
+    ]
+   },
+   "cat_realestate": {
+    "name": "Real estate and construction",
+    "question": "Where is new housing stock being built, and how tall?",
+    "min_inputs": 3,
+    "category": true,
+    "inputs": [
+     {
+      "id": "built_core_add_km2",
+      "dir": 1,
+      "label": "Built-up added inside already-built cells 2015-20 (km2)",
+      "source": "GHSL R2023A (JRC), cells >=5% built in 2015",
+      "vintage": "2020",
+      "cls": "directional"
+     },
+     {
+      "id": "built_core_growth",
+      "dir": 1,
+      "label": "Growth of already-built cells 2015-20",
+      "source": "GHSL R2023A (JRC)",
+      "vintage": "2020",
+      "cls": "directional"
+     },
+     {
+      "id": "built_height_m",
+      "dir": 1,
+      "label": "Building height proxy (m)",
+      "source": "GHSL volume / surface",
+      "vintage": "2020",
+      "cls": "calculated"
+     },
+     {
+      "id": "nl_growth_2019_2023",
+      "dir": 1,
+      "label": "Night-light growth 2019-23",
+      "source": "VIIRS via SHRUG",
+      "vintage": "2023",
+      "cls": "calculated"
+     },
+     {
+      "id": "pl_realestate_per_lakh_hh",
+      "dir": 1,
+      "label": "Real-estate developers, agents, apartments per lakh HH",
+      "source": "Overture places 2026-10",
+      "vintage": "2026",
+      "cls": "directional"
+     }
+    ]
+   },
+   "cat_mobility": {
+    "name": "Mobility and auto",
+    "question": "Where are vehicles being bought?",
+    "min_inputs": 2,
+    "category": true,
+    "inputs": [
+     {
+      "id": "hl12_car_share",
+      "dir": 1,
+      "label": "Households with a car",
+      "source": "Census 2011 HL-12",
+      "vintage": "2011",
+      "cls": "reported"
+     },
+     {
+      "id": "pl_auto_per_lakh_hh",
+      "dir": 1,
+      "label": "Car dealers, service, fuel per lakh HH",
+      "source": "Overture places 2026-10",
+      "vintage": "2026",
+      "cls": "directional"
+     },
+     {
+      "id": "pl_two_wheeler_per_lakh_hh",
+      "dir": 1,
+      "label": "Two-wheeler dealers and repair per lakh HH",
+      "source": "Overture places 2026-10",
+      "vintage": "2026",
+      "cls": "directional"
+     },
+     {
+      "id": "rwi_mean",
+      "dir": 1,
+      "label": "Relative wealth index",
+      "source": "Meta / CEGA RWI",
+      "vintage": "2021",
+      "cls": "model estimate"
+     }
+    ]
+   },
+   "cat_bfsi": {
+    "name": "Banking and credit",
+    "question": "Where is formal finance deep and growing?",
+    "min_inputs": 2,
+    "category": true,
+    "inputs": [
+     {
+      "id": "hl12_banking_share",
+      "dir": 1,
+      "label": "Households using banking",
+      "source": "Census 2011 HL-12",
+      "vintage": "2011",
+      "cls": "reported"
+     },
+     {
+      "id": "pl_bfsi_per_lakh_hh",
+      "dir": 1,
+      "label": "Bank branches, ATMs, insurance per lakh HH",
+      "source": "Overture places 2026-10",
+      "vintage": "2026",
+      "cls": "directional"
+     },
+     {
+      "id": "affluent_hh",
+      "dir": 1,
+      "label": "Upper-wealth households",
+      "source": "Meta RWI x WorldPop",
+      "vintage": "2021",
+      "cls": "directional"
+     }
+    ]
+   },
+   "cat_health": {
+    "name": "Health and wellness",
+    "question": "Where is paid healthcare demand forming?",
+    "min_inputs": 2,
+    "category": true,
+    "inputs": [
+     {
+      "id": "pl_health_per_lakh_hh",
+      "dir": 1,
+      "label": "Hospitals, clinics, pharmacies per lakh HH",
+      "source": "Overture places 2026-10",
+      "vintage": "2026",
+      "cls": "directional"
+     },
+     {
+      "id": "affluent_hh",
+      "dir": 1,
+      "label": "Upper-wealth households",
+      "source": "Meta RWI x WorldPop",
+      "vintage": "2021",
+      "cls": "directional"
+     },
+     {
+      "id": "density_2020",
+      "dir": 1,
+      "label": "Population density",
+      "source": "WorldPop 2020",
+      "vintage": "2020",
+      "cls": "calculated"
+     }
+    ]
+   },
+   "infra": {
+    "name": "Reach and infrastructure",
+    "question": "How easy is it to serve?",
+    "min_inputs": 2,
+    "category": false,
+    "inputs": [
+     {
+      "id": "density_2020",
+      "dir": 1,
+      "label": "Population density",
+      "source": "WorldPop 2020",
+      "vintage": "2020",
+      "cls": "calculated"
+     },
+     {
+      "id": "km_to_lfr_popwt",
+      "dir": -1,
+      "label": "Km to nearest LFR store",
+      "source": "LFR universe; WorldPop",
+      "vintage": "2026",
+      "cls": "calculated"
+     },
+     {
+      "id": "anty_villages_broadband",
+      "dir": 1,
+      "label": "Villages with broadband",
+      "source": "Mission Antyodaya via SHRUG",
+      "vintage": "2020",
+      "cls": "reported"
+     },
+     {
+      "id": "anty_villages_public_transport",
+      "dir": 1,
+      "label": "Villages with public transport",
+      "source": "Mission Antyodaya via SHRUG",
+      "vintage": "2020",
+      "cls": "reported"
+     },
+     {
+      "id": "pl_total_per_lakh_hh",
+      "dir": 1,
+      "label": "Mapped commercial places per lakh HH",
+      "source": "Overture places 2026-10",
+      "vintage": "2026",
+      "cls": "directional"
+     }
+    ]
+   }
+  },
+  "pin": {
+   "mass": {
+    "name": "Market mass",
+    "question": "How much demand sits here?",
+    "min_inputs": 2,
+    "category": false,
+    "inputs": [
+     {
+      "id": "hh2020_est",
+      "dir": 1,
+      "label": "Households (est. 2020)",
+      "source": "WorldPop 2020 / Census 2011 HH size",
+      "vintage": "2020",
+      "cls": "directional"
+     },
+     {
+      "id": "affluent_hh",
+      "dir": 1,
+      "label": "Upper-wealth households (proxy)",
+      "source": "Meta RWI 2021 x WorldPop 2020",
+      "vintage": "2021",
+      "cls": "directional"
+     },
+     {
+      "id": "pop_density",
+      "dir": 1,
+      "label": "Population density",
+      "source": "WorldPop 2020 / DoP polygon area",
+      "vintage": "2020",
+      "cls": "calculated"
+     }
+    ]
+   },
+   "premium": {
+    "name": "Premium propensity",
+    "question": "How premium can the offer be?",
+    "min_inputs": 2,
+    "category": false,
+    "inputs": [
+     {
+      "id": "rwi_mean",
+      "dir": 1,
+      "label": "Relative wealth index",
+      "source": "Meta / CEGA RWI",
+      "vintage": "2021",
+      "cls": "model estimate"
+     },
+     {
+      "id": "ladder_q5_share",
+      "dir": 1,
+      "label": "Top wealth-band household share",
+      "source": "Meta RWI x WorldPop",
+      "vintage": "2021",
+      "cls": "model estimate"
+     },
+     {
+      "id": "ookla_fixed_devices_per_1000_hh",
+      "dir": 1,
+      "label": "Fixed-broadband test devices per 1,000 HH",
+      "source": "Ookla open data 2026Q3",
+      "vintage": "2026",
+      "cls": "calculated"
+     },
+     {
+      "id": "secc_rural_salary_any_share",
+      "dir": 1,
+      "label": "Rural households with a salaried member",
+      "source": "SECC 2011-12 via SHRUG",
+      "vintage": "2012",
+      "cls": "reported"
+     }
+    ]
+   },
+   "growth": {
+    "name": "Growth engine",
+    "question": "Where is activity accelerating?",
+    "min_inputs": 2,
+    "category": false,
+    "inputs": [
+     {
+      "id": "nl_growth_2019_2023",
+      "dir": 1,
+      "label": "Night-light growth 2019-23",
+      "source": "VIIRS via SHRUG",
+      "vintage": "2023",
+      "cls": "calculated"
+     },
+     {
+      "id": "ookla_growth",
+      "dir": 1,
+      "label": "Broadband device growth 2022-26",
+      "source": "Ookla open data",
+      "vintage": "2026",
+      "cls": "calculated"
+     },
+     {
+      "id": "built_core_growth",
+      "dir": 1,
+      "label": "Growth of already-built cells 2015-20",
+      "source": "GHSL R2023A (JRC), cells >=5% built in 2015",
+      "vintage": "2020",
+      "cls": "directional"
+     }
+    ]
+   },
+   "ladder": {
+    "name": "Wealth ladder",
+    "question": "How are households distributed by wealth band?",
+    "min_inputs": 2,
+    "category": false,
+    "inputs": [
+     {
+      "id": "ladder_q5_share",
+      "dir": 1,
+      "label": "Top wealth-band share",
+      "source": "Meta RWI x WorldPop",
+      "vintage": "2021",
+      "cls": "model estimate"
+     },
+     {
+      "id": "ladder_q4_share",
+      "dir": 1,
+      "label": "Fourth wealth-band share",
+      "source": "Meta RWI x WorldPop",
+      "vintage": "2021",
+      "cls": "model estimate"
+     },
+     {
+      "id": "ladder_q1_share",
+      "dir": -1,
+      "label": "Bottom wealth-band share (inverted)",
+      "source": "Meta RWI x WorldPop",
+      "vintage": "2021",
+      "cls": "model estimate"
+     }
+    ]
+   },
+   "cat_digital": {
+    "name": "Digital and fintech",
+    "question": "Where is digital consumption deepest?",
+    "min_inputs": 2,
+    "category": true,
+    "inputs": [
+     {
+      "id": "ookla_fixed_devices_per_1000_hh",
+      "dir": 1,
+      "label": "Fixed-broadband devices per 1,000 HH",
+      "source": "Ookla open data 2026Q3",
+      "vintage": "2026",
+      "cls": "calculated"
+     },
+     {
+      "id": "ookla_mobile_down_mbps",
+      "dir": 1,
+      "label": "Mobile download speed",
+      "source": "Ookla open data 2026Q3",
+      "vintage": "2026",
+      "cls": "reported"
+     },
+     {
+      "id": "ookla_fixed_down_mbps",
+      "dir": 1,
+      "label": "Fixed download speed",
+      "source": "Ookla open data 2026Q3",
+      "vintage": "2026",
+      "cls": "reported"
+     },
+     {
+      "id": "qc_dark_stores_mar2026",
+      "dir": 1,
+      "label": "Quick-commerce dark stores",
+      "source": "jatin-dot-py/darkstores Mar 2026",
+      "vintage": "2026",
+      "cls": "reported"
+     }
+    ]
+   },
+   "cat_build": {
+    "name": "Housing and building materials",
+    "question": "Where is the built environment expanding?",
+    "min_inputs": 2,
+    "category": true,
+    "inputs": [
+     {
+      "id": "built_core_add_km2",
+      "dir": 1,
+      "label": "Built-up added inside already-built cells 2015-20 (km2)",
+      "source": "GHSL R2023A (JRC), cells >=5% built in 2015",
+      "vintage": "2020",
+      "cls": "directional"
+     },
+     {
+      "id": "built_core_growth",
+      "dir": 1,
+      "label": "Growth of already-built cells 2015-20",
+      "source": "GHSL R2023A (JRC)",
+      "vintage": "2020",
+      "cls": "directional"
+     },
+     {
+      "id": "pl_building_materials_per_lakh_hh",
+      "dir": 1,
+      "label": "Building-material, paint, hardware outlets per lakh HH",
+      "source": "Overture places 2026-10",
+      "vintage": "2026",
+      "cls": "directional"
+     },
+     {
+      "id": "ookla_growth",
+      "dir": 1,
+      "label": "Broadband device growth 2022-26",
+      "source": "Ookla open data",
+      "vintage": "2026",
+      "cls": "calculated"
+     }
+    ]
+   },
+   "cat_realestate": {
+    "name": "Real estate and construction",
+    "question": "Where is new housing stock being built, and how tall?",
+    "min_inputs": 3,
+    "category": true,
+    "inputs": [
+     {
+      "id": "built_core_add_km2",
+      "dir": 1,
+      "label": "Built-up added inside already-built cells 2015-20 (km2)",
+      "source": "GHSL R2023A (JRC), cells >=5% built in 2015",
+      "vintage": "2020",
+      "cls": "directional"
+     },
+     {
+      "id": "built_core_growth",
+      "dir": 1,
+      "label": "Growth of already-built cells 2015-20",
+      "source": "GHSL R2023A (JRC)",
+      "vintage": "2020",
+      "cls": "directional"
+     },
+     {
+      "id": "built_height_m",
+      "dir": 1,
+      "label": "Building height proxy (m)",
+      "source": "GHSL volume / surface",
+      "vintage": "2020",
+      "cls": "calculated"
+     },
+     {
+      "id": "nl_growth_2019_2023",
+      "dir": 1,
+      "label": "Night-light growth 2019-23",
+      "source": "VIIRS via SHRUG",
+      "vintage": "2023",
+      "cls": "calculated"
+     },
+     {
+      "id": "pl_realestate_per_lakh_hh",
+      "dir": 1,
+      "label": "Real-estate developers, agents, apartments per lakh HH",
+      "source": "Overture places 2026-10",
+      "vintage": "2026",
+      "cls": "directional"
+     }
+    ]
+   },
+   "cat_durables": {
+    "name": "Consumer durables",
+    "question": "Where do white goods and electronics sell?",
+    "min_inputs": 2,
+    "category": true,
+    "inputs": [
+     {
+      "id": "ladder_q5_share",
+      "dir": 1,
+      "label": "Top wealth-band share",
+      "source": "Meta RWI x WorldPop",
+      "vintage": "2021",
+      "cls": "model estimate"
+     },
+     {
+      "id": "pl_durables_electronics_per_lakh_hh",
+      "dir": 1,
+      "label": "Electronics and appliance outlets per lakh HH",
+      "source": "Overture places 2026-10",
+      "vintage": "2026",
+      "cls": "directional"
+     },
+     {
+      "id": "ookla_fixed_devices_per_1000_hh",
+      "dir": 1,
+      "label": "Fixed-broadband devices per 1,000 HH",
+      "source": "Ookla open data",
+      "vintage": "2026",
+      "cls": "calculated"
+     }
+    ]
+   },
+   "cat_mobility": {
+    "name": "Mobility and auto",
+    "question": "Where are vehicles being bought?",
+    "min_inputs": 2,
+    "category": true,
+    "inputs": [
+     {
+      "id": "pl_auto_per_lakh_hh",
+      "dir": 1,
+      "label": "Car dealers, service, fuel per lakh HH",
+      "source": "Overture places 2026-10",
+      "vintage": "2026",
+      "cls": "directional"
+     },
+     {
+      "id": "pl_two_wheeler_per_lakh_hh",
+      "dir": 1,
+      "label": "Two-wheeler dealers and repair per lakh HH",
+      "source": "Overture places 2026-10",
+      "vintage": "2026",
+      "cls": "directional"
+     },
+     {
+      "id": "rwi_mean",
+      "dir": 1,
+      "label": "Relative wealth index",
+      "source": "Meta / CEGA RWI",
+      "vintage": "2021",
+      "cls": "model estimate"
+     }
+    ]
+   },
+   "cat_bfsi": {
+    "name": "Banking and credit",
+    "question": "Where is formal finance deep and growing?",
+    "min_inputs": 2,
+    "category": true,
+    "inputs": [
+     {
+      "id": "pl_bfsi_per_lakh_hh",
+      "dir": 1,
+      "label": "Bank branches, ATMs, insurance per lakh HH",
+      "source": "Overture places 2026-10",
+      "vintage": "2026",
+      "cls": "directional"
+     },
+     {
+      "id": "affluent_hh",
+      "dir": 1,
+      "label": "Upper-wealth households",
+      "source": "Meta RWI x WorldPop",
+      "vintage": "2021",
+      "cls": "directional"
+     },
+     {
+      "id": "ookla_fixed_devices_per_1000_hh",
+      "dir": 1,
+      "label": "Fixed-broadband devices per 1,000 HH",
+      "source": "Ookla open data",
+      "vintage": "2026",
+      "cls": "calculated"
+     }
+    ]
+   },
+   "cat_health": {
+    "name": "Health and wellness",
+    "question": "Where is paid healthcare demand forming?",
+    "min_inputs": 2,
+    "category": true,
+    "inputs": [
+     {
+      "id": "pl_health_per_lakh_hh",
+      "dir": 1,
+      "label": "Hospitals, clinics, pharmacies per lakh HH",
+      "source": "Overture places 2026-10",
+      "vintage": "2026",
+      "cls": "directional"
+     },
+     {
+      "id": "affluent_hh",
+      "dir": 1,
+      "label": "Upper-wealth households",
+      "source": "Meta RWI x WorldPop",
+      "vintage": "2021",
+      "cls": "directional"
+     },
+     {
+      "id": "pop_density",
+      "dir": 1,
+      "label": "Population density",
+      "source": "WorldPop 2020",
+      "vintage": "2020",
+      "cls": "calculated"
+     }
+    ]
+   },
+   "infra": {
+    "name": "Reach and infrastructure",
+    "question": "How easy is it to serve?",
+    "min_inputs": 2,
+    "category": false,
+    "inputs": [
+     {
+      "id": "pop_density",
+      "dir": 1,
+      "label": "Population density",
+      "source": "WorldPop 2020",
+      "vintage": "2020",
+      "cls": "calculated"
+     },
+     {
+      "id": "km_to_lfr_popwt",
+      "dir": -1,
+      "label": "Km to nearest LFR store",
+      "source": "LFR universe; WorldPop",
+      "vintage": "2026",
+      "cls": "calculated"
+     },
+     {
+      "id": "ookla_mobile_down_mbps",
+      "dir": 1,
+      "label": "Mobile download speed",
+      "source": "Ookla open data",
+      "vintage": "2026",
+      "cls": "reported"
+     },
+     {
+      "id": "pl_total_per_lakh_hh",
+      "dir": 1,
+      "label": "Mapped commercial places per lakh HH",
+      "source": "Overture places 2026-10",
+      "vintage": "2026",
+      "cls": "directional"
+     }
+    ]
+   }
+  }
+ },
+ "place_groups": [
+  "agri",
+  "apparel_jewellery",
+  "auto",
+  "bfsi",
+  "building_materials",
+  "construction_pro",
+  "durables_electronics",
+  "education",
+  "grocery_fmcg",
+  "health",
+  "home_furnishing",
+  "hospitality",
+  "leisure_personal",
+  "logistics_industrial",
+  "realestate",
+  "two_wheeler"
+ ],
+ "rwi_cuts": [
+  -0.296,
+  -0.005,
+  0.323,
+  0.794
+ ]
+}

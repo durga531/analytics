@@ -1,0 +1,40 @@
+{
+ "types": [
+  "airport",
+  "beach",
+  "bus",
+  "heritage",
+  "metro",
+  "nature",
+  "rail",
+  "resort",
+  "stay",
+  "worship_buddhist",
+  "worship_christian",
+  "worship_hindu",
+  "worship_muslim",
+  "worship_other",
+  "worship_sikh"
+ ],
+ "built_utc": "2026-11-04T19:31:33.104501+00:00",
+ "total": 412175,
+ "by_type": {
+  "stay": 162910,
+  "worship_hindu": 120364,
+  "resort": 36951,
+  "worship_christian": 27975,
+  "bus": 23717,
+  "worship_muslim": 10897,
+  "rail": 9424,
+  "heritage": 5569,
+  "nature": 4935,
+  "worship_sikh": 4025,
+  "beach": 2184,
+  "airport": 2053,
+  "worship_buddhist": 1003,
+  "worship_other": 132,
+  "metro": 36
+ },
+ "source": "Overture Maps places 2026-10-21 (CDLA-Permissive); a count of mapped places, not a census",
+ "archetype_rule": "Tourism micro-markets v3. Universe = visitor PULL, not volume: >= 10 mapped stays and >= 100 stays per lakh resident households (about the\ntop 30% of micro-markets with any stays), or >= 3 attractions with >= 5 stays and >= 60 stays per lakh households. City cores are excluded\n(its district at >= 4,000 people per km2, or the micro-market holds a Census 2011 town of >= 5 lakh people, or its centre is within 20 km of a 10-lakh city): there hotels serve city demand,\nunless the pilgrim-lodging test below is met (pilgrim cities such as Varanasi stay in). Each market carries TAGS, each tested on its own:\n  hill        median elevation of its stays >= 900 m (Copernicus DEM GLO-90 sampled on the 1 km spine)\n  pilgrimage  pilgrim lodging (stay names citing dharamshala, ashram, yatri or bhakt niwas, choultry, satram, mutt, sarai, mandir,\n              devasthanam, devaswom, gurudwara): >= 3 such stays, at least 2x the national share and significant (one-sided binomial p < 0.05);\n              inside a city core the bar is >= 5 such stays, >= 3x the national share, p < 0.01\n  shrine-dense (weaker, directional) no pilgrim-lodging signal but worship places per lakh households >= 2x the state median and >= 1.5x the\n              tourism-market median, with >= 25 places. Mapped worship places rise with tourism itself, so this is a lean, not a type\n  beach       >= 3 mapped beach points (sea or river beaches) and >= 1% of the market's typed points\n  heritage    >= 3 heritage points and heritage per lakh households >= 1.5x the tourism-market median\n  nature      >= 3 nature points (waterfall, lake, park, wildlife) and >= 1.5x the median intensity\nPrimary archetype (map colour) by priority pilgrimage > beach > hill > shrine-dense > heritage > nature > leisure stay. Validated against named destinations."
+}

@@ -1,0 +1,645 @@
+{
+ "rule": "Tourism micro-markets v3. Universe = visitor PULL, not volume: >= 10 mapped stays and >= 100 stays per lakh resident households (about the\ntop 30% of micro-markets with any stays), or >= 3 attractions with >= 5 stays and >= 60 stays per lakh households. City cores are excluded\n(its district at >= 4,000 people per km2, or the micro-market holds a Census 2011 town of >= 5 lakh people, or its centre is within 20 km of a 10-lakh city): there hotels serve city demand,\nunless the pilgrim-lodging test below is met (pilgrim cities such as Varanasi stay in). Each market carries TAGS, each tested on its own:\n  hill        median elevation of its stays >= 900 m (Copernicus DEM GLO-90 sampled on the 1 km spine)\n  pilgrimage  pilgrim lodging (stay names citing dharamshala, ashram, yatri or bhakt niwas, choultry, satram, mutt, sarai, mandir,\n              devasthanam, devaswom, gurudwara): >= 3 such stays, at least 2x the national share and significant (one-sided binomial p < 0.05);\n              inside a city core the bar is >= 5 such stays, >= 3x the national share, p < 0.01\n  shrine-dense (weaker, directional) no pilgrim-lodging signal but worship places per lakh households >= 2x the state median and >= 1.5x the\n              tourism-market median, with >= 25 places. Mapped worship places rise with tourism itself, so this is a lean, not a type\n  beach       >= 3 mapped beach points (sea or river beaches) and >= 1% of the market's typed points\n  heritage    >= 3 heritage points and heritage per lakh households >= 1.5x the tourism-market median\n  nature      >= 3 nature points (waterfall, lake, park, wildlife) and >= 1.5x the median intensity\nPrimary archetype (map colour) by priority pilgrimage > beach > hill > shrine-dense > heritage > nature > leisure stay. Validated against named destinations.",
+ "n": 496,
+ "by_archetype": {
+  "leisure stay": 145,
+  "hill": 121,
+  "beach": 62,
+  "heritage": 55,
+  "nature": 50,
+  "shrine-dense": 36,
+  "pilgrimage": 27
+ },
+ "by_tag": {
+  "pilgrimage": 27,
+  "shrine-dense": 69,
+  "beach": 63,
+  "hill": 123,
+  "heritage": 122,
+  "nature": 133
+ },
+ "faith_lodging_national_rate": 0.00719,
+ "excluded_city_cores": 162,
+ "validation": [
+  {
+   "expected": "pilgrimage",
+   "name": "Rahta",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "pilgrimage",
+   "why_out": null
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Tirupati (Urban)",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": false,
+   "tags": "shrine-dense",
+   "why_out": null
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Varanasi",
+   "found": "yes",
+   "in_universe": false,
+   "tag_hit": false,
+   "strong": false,
+   "tags": null,
+   "why_out": "city core, pilgrim-lodging test not met"
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Puri (M)",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "pilgrimage + beach + heritage",
+   "why_out": null
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Hardwar",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "pilgrimage + nature",
+   "why_out": null
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Mathura",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "pilgrimage",
+   "why_out": null
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Ujjain",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "pilgrimage",
+   "why_out": null
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Ajmer",
+   "found": "yes",
+   "in_universe": false,
+   "tag_hit": false,
+   "strong": false,
+   "tags": null,
+   "why_out": "city core, pilgrim-lodging test not met"
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Reasi",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": false,
+   "tags": "shrine-dense + heritage",
+   "why_out": null
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Okhamandal",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": false,
+   "tags": "beach + shrine-dense",
+   "why_out": null
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Patan-Veraval",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": false,
+   "strong": false,
+   "tags": "beach",
+   "why_out": null
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Chavakkad",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": false,
+   "strong": false,
+   "tags": "beach",
+   "why_out": null
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Rameswaram",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": false,
+   "tags": "beach + shrine-dense + heritage",
+   "why_out": null
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Bodh Gaya",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": false,
+   "tags": "shrine-dense",
+   "why_out": null
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Ukhimath",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": false,
+   "tags": "hill + shrine-dense + nature",
+   "why_out": null
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Joshimath",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": false,
+   "tags": "hill + shrine-dense + nature",
+   "why_out": null
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Pandharpur",
+   "found": "yes",
+   "in_universe": false,
+   "tag_hit": false,
+   "strong": false,
+   "tags": null,
+   "why_out": "stays 47, per lakh HH 50"
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Trimbakeshwar",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": false,
+   "tags": "shrine-dense + heritage + nature",
+   "why_out": null
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Rishikesh",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "pilgrimage",
+   "why_out": null
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Faizabad",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "pilgrimage",
+   "why_out": null
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Udupi",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": false,
+   "tags": "beach + shrine-dense + heritage",
+   "why_out": null
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Srisailam",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "pilgrimage",
+   "why_out": null
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Palani",
+   "found": "yes",
+   "in_universe": false,
+   "tag_hit": false,
+   "strong": false,
+   "tags": null,
+   "why_out": "stays 57, per lakh HH 70"
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Tiruchendur",
+   "found": "yes",
+   "in_universe": false,
+   "tag_hit": false,
+   "strong": false,
+   "tags": null,
+   "why_out": "stays 42, per lakh HH 52"
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Amritsar-II",
+   "found": "yes",
+   "in_universe": false,
+   "tag_hit": false,
+   "strong": false,
+   "tags": null,
+   "why_out": "city core, pilgrim-lodging test not met"
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Pushkar",
+   "found": "no sub-district of that name",
+   "in_universe": null,
+   "tag_hit": null,
+   "strong": null,
+   "tags": null,
+   "why_out": null
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Nathdwara",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "pilgrimage + heritage",
+   "why_out": null
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Shirdi",
+   "found": "no sub-district of that name",
+   "in_universe": null,
+   "tag_hit": null,
+   "strong": null,
+   "tags": null,
+   "why_out": null
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Kollur",
+   "found": "yes",
+   "in_universe": false,
+   "tag_hit": false,
+   "strong": false,
+   "tags": null,
+   "why_out": "stays 0, per lakh HH 0"
+  },
+  {
+   "expected": "pilgrimage",
+   "name": "Ranni",
+   "found": "yes",
+   "in_universe": false,
+   "tag_hit": false,
+   "strong": false,
+   "tags": null,
+   "why_out": "stays 13, per lakh HH 14"
+  },
+  {
+   "expected": "hill",
+   "name": "Manali",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "hill + shrine-dense + heritage + nature",
+   "why_out": null
+  },
+  {
+   "expected": "hill",
+   "name": "Shimla (Urban)",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "hill + heritage + nature",
+   "why_out": null
+  },
+  {
+   "expected": "hill",
+   "name": "Nainital",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "hill + shrine-dense + heritage + nature",
+   "why_out": null
+  },
+  {
+   "expected": "hill",
+   "name": "Darjeeling Pulbazar",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "hill + heritage + nature",
+   "why_out": null
+  },
+  {
+   "expected": "hill",
+   "name": "Udhagamandalam",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "hill + shrine-dense + heritage + nature",
+   "why_out": null
+  },
+  {
+   "expected": "hill",
+   "name": "Kodaikanal",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "hill + heritage + nature",
+   "why_out": null
+  },
+  {
+   "expected": "hill",
+   "name": "Devikulam",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "hill + nature",
+   "why_out": null
+  },
+  {
+   "expected": "hill",
+   "name": "Mahabaleshwar",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "hill + shrine-dense + heritage + nature",
+   "why_out": null
+  },
+  {
+   "expected": "hill",
+   "name": "Gangtok",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "hill + heritage + nature",
+   "why_out": null
+  },
+  {
+   "expected": "hill",
+   "name": "Dalhousie",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "hill + heritage + nature",
+   "why_out": null
+  },
+  {
+   "expected": "hill",
+   "name": "Kasauli",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "hill",
+   "why_out": null
+  },
+  {
+   "expected": "hill",
+   "name": "Abu Road",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "hill + shrine-dense + heritage + nature",
+   "why_out": null
+  },
+  {
+   "expected": "hill",
+   "name": "Madikeri",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "hill + heritage + nature",
+   "why_out": null
+  },
+  {
+   "expected": "hill",
+   "name": "Leh",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "hill + shrine-dense + heritage + nature",
+   "why_out": null
+  },
+  {
+   "expected": "hill",
+   "name": "Kullu",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "hill + shrine-dense + heritage + nature",
+   "why_out": null
+  },
+  {
+   "expected": "beach",
+   "name": "Bardez",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "beach + heritage + nature",
+   "why_out": null
+  },
+  {
+   "expected": "beach",
+   "name": "Salcete",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "beach + heritage",
+   "why_out": null
+  },
+  {
+   "expected": "beach",
+   "name": "Tiswadi",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "beach + heritage + nature",
+   "why_out": null
+  },
+  {
+   "expected": "beach",
+   "name": "Pernem",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "beach + heritage",
+   "why_out": null
+  },
+  {
+   "expected": "beach",
+   "name": "Canacona",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "beach",
+   "why_out": null
+  },
+  {
+   "expected": "beach",
+   "name": "Alibag",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "beach",
+   "why_out": null
+  },
+  {
+   "expected": "beach",
+   "name": "Kozhikode",
+   "found": "yes",
+   "in_universe": false,
+   "tag_hit": false,
+   "strong": false,
+   "tags": null,
+   "why_out": "city core, pilgrim-lodging test not met"
+  },
+  {
+   "expected": "beach",
+   "name": "Thiruvananthapuram",
+   "found": "yes",
+   "in_universe": false,
+   "tag_hit": false,
+   "strong": false,
+   "tags": null,
+   "why_out": "city core, pilgrim-lodging test not met"
+  },
+  {
+   "expected": "beach",
+   "name": "Puri (M)",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "pilgrimage + beach + heritage",
+   "why_out": null
+  },
+  {
+   "expected": "beach",
+   "name": "Tirukalukundram",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "beach + heritage",
+   "why_out": null
+  },
+  {
+   "expected": "beach",
+   "name": "Diu",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "beach + shrine-dense + heritage",
+   "why_out": null
+  },
+  {
+   "expected": "beach",
+   "name": "Kumta",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "beach + shrine-dense",
+   "why_out": null
+  },
+  {
+   "expected": "beach",
+   "name": "Ratnagiri",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "beach + heritage",
+   "why_out": null
+  },
+  {
+   "expected": "beach",
+   "name": "Port Blair",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "beach + heritage",
+   "why_out": null
+  },
+  {
+   "expected": "beach",
+   "name": "Dapoli",
+   "found": "yes",
+   "in_universe": true,
+   "tag_hit": true,
+   "strong": true,
+   "tags": "beach",
+   "why_out": null
+  }
+ ],
+ "recall": {
+  "pilgrimage": {
+   "named": 28,
+   "in_universe": 20,
+   "tag_hit": 18,
+   "strong_tag": 9
+  },
+  "hill": {
+   "named": 15,
+   "in_universe": 15,
+   "tag_hit": 15,
+   "strong_tag": 15
+  },
+  "beach": {
+   "named": 15,
+   "in_universe": 13,
+   "tag_hit": 13,
+   "strong_tag": 13
+  }
+ }
+}
