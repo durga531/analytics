@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATLAS by TERRAIN · India, market by market</title>
+<style>
+:root{--bg:#050a13;--ink:#eef3f8;--mute:#8da2b8;--line:rgba(255,255,255,.09);--glass:rgba(10,19,33,.78);--acc:#f6b042;--acc2:#35d0ba;--rose:#ff6b81}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",Inter,system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(1100px 700px at 68% 45%,rgba(40,90,150,.30),transparent 65%),radial-gradient(700px 500px at 12% 90%,rgba(246,176,66,.10),transparent 60%),radial-gradient(600px 400px at 95% 5%,rgba(53,208,186,.10),transparent 60%);pointer-events:none}
+body:after{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(ellipse at 65% 50%,#000 10%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 65% 50%,#000 10%,transparent 75%);pointer-events:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+svg#map{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;z-index:1}
+svg#map:active{cursor:grabbing}
+.dist{stroke:rgba(5,10,19,.55);stroke-width:.35;vector-effect:non-scaling-stroke;transition:opacity .6s}
+.dist.dim{opacity:.13}
+.dist.hot{stroke:#fff;stroke-width:1.6}
+.stline{fill:none;stroke:rgba(255,255,255,.34);stroke-width:.7;vector-effect:non-scaling-stroke;pointer-events:none}
+.stline.sel{stroke:var(--acc);stroke-width:2;filter:drop-shadow(0 0 6px rgba(246,176,66,.9))}
+.india{fill:none;stroke:rgba(120,190,255,.75);stroke-width:1.2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 10px rgba(80,160,255,.8));pointer-events:none}
+.tal{stroke:#050a13;stroke-width:.8;vector-effect:non-scaling-stroke}
+.tal:hover,.dist:hover{stroke:#fff;stroke-width:1.4}
+.pin{stroke:#050a13;stroke-width:.5;vector-effect:non-scaling-stroke}
+.lab{fill:#fff;font-weight:700;paint-order:stroke;stroke:#050a13;pointer-events:none;text-anchor:middle}
+.pulse{fill:none;stroke:var(--acc);vector-effect:non-scaling-stroke;pointer-events:none}
+#top{position:fixed;top:0;left:0;right:0;height:60px;display:flex;align-items:center;gap:22px;padding:0 26px;z-index:20;background:linear-gradient(#050a13,rgba(5,10,19,0))}
+.logo{font-weight:800;letter-spacing:.22em;font-size:16px}.logo i{font-style:normal;color:var(--acc)}.logo small{font-weight:500;letter-spacing:.14em;color:var(--mute);font-size:11px;margin-left:10px}
+#nav{margin-left:auto;display:flex;gap:6px}
+#nav button{padding:8px 15px;border-radius:20px;color:var(--mute);font-size:13px;border:1px solid transparent;transition:.25s}
+#nav button:hover{color:#fff;border-color:var(--line)}
+#nav button.on{background:rgba(255,255,255,.1);color:#fff;border-color:var(--line)}
+#nav button.cta{background:linear-gradient(135deg,#f6b042,#ff8a3d);color:#17100a;font-weight:700;box-shadow:0 4px 22px rgba(246,150,66,.45)}
+#nav button.cta:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(246,150,66,.6)}
+.glass{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#story{position:fixed;left:26px;top:84px;width:430px;max-height:calc(100% - 190px);overflow:auto;padding:30px 30px 26px;z-index:10}
+#story>*{animation:rise .7s both}#story>*:nth-child(2){animation-delay:.08s}#story>*:nth-child(3){animation-delay:.16s}#story>*:nth-child(4){animation-delay:.24s}#story>*:nth-child(5){animation-delay:.32s}#story>*:nth-child(6){animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.kick{color:var(--acc);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin-bottom:12px}
+h1{font-size:31px;line-height:1.16;font-weight:750;letter-spacing:-.01em;margin-bottom:14px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#f6b042,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+p.lede{color:#c5d2df;font-size:15px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.035)}
+.kpi b{display:block;font-size:26px;font-weight:750;line-height:1.1;font-variant-numeric:tabular-nums}.kpi small{color:var(--mute);font-size:12px}
+.note{font-size:12.5px;color:#b4c3d2;border-left:2px solid var(--acc);padding:7px 12px;background:rgba(246,176,66,.07);border-radius:0 8px 8px 0;margin-top:12px}
+.lvls{display:flex;gap:5px;margin:14px 0 4px}
+.lvls span{flex:1;text-align:center;font-size:11px;padding:7px 2px;border-radius:8px;border:1px solid var(--line);color:var(--mute);transition:.4s}
+.lvls span.on{background:var(--acc);color:#17100a;font-weight:700;border-color:var(--acc);box-shadow:0 0 18px rgba(246,176,66,.5)}
+.lvls span.done{color:#fff;border-color:rgba(246,176,66,.5)}
+.go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:11px 20px;border-radius:24px;background:linear-gradient(135deg,#f6b042,#ff8a3d);color:#17100a;font-weight:700;box-shadow:0 6px 24px rgba(246,150,66,.4);transition:.2s}
+.go:hover{transform:translateY(-2px)}.go.alt{background:rgba(255,255,255,.08);color:#fff;box-shadow:none;border:1px solid var(--line);margin-left:8px}
+#rail{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;display:flex;align-items:center;gap:6px;padding:9px 12px;z-index:15;border-radius:30px}
+#rail button.c{padding:7px 13px;border-radius:18px;font-size:12.5px;color:var(--mute);transition:.25s;white-space:nowrap}
+#rail button.c:hover{color:#fff}#rail button.c.on{background:#fff;color:#0a1220;font-weight:700}
+#play{width:38px;height:38px;border-radius:50%;background:var(--acc);color:#17100a;font-size:14px;font-weight:800;margin-right:4px;box-shadow:0 0 0 0 rgba(246,176,66,.6);animation:beat 2.2s infinite}
+@keyframes beat{70%{box-shadow:0 0 0 14px rgba(246,176,66,0)}100%{box-shadow:0 0 0 0 rgba(246,176,66,0)}}
+#prog{position:fixed;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#f6b042,#35d0ba);z-index:30;width:0}
+#lens{position:fixed;left:50%;transform:translateX(-50%);top:70px;z-index:14;padding:12px 14px;display:none;flex-direction:column;align-items:center;gap:10px;max-width:calc(100% - 40px)}
+#pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}@media(min-width:1100px){#pills{flex-wrap:nowrap}}
+#pills button{white-space:nowrap;padding:8px 15px;border-radius:20px;border:1px solid var(--line);font-size:13px;color:#c5d2df;transition:.25s;display:flex;align-items:center;gap:7px}
+#pills button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+#pills button:hover{border-color:var(--c);color:#fff}
+#pills button.on{background:var(--c);color:#08111c;font-weight:700;border-color:var(--c);box-shadow:0 4px 22px color-mix(in srgb,var(--c) 50%,transparent)}
+#pills button.on i{background:#08111c}
+#subrow{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);flex-wrap:wrap;justify-content:center}
+#subrow select{background:#0d1a2b;color:#fff;border:1px solid var(--c,#f6b042);border-radius:10px;padding:8px 34px 8px 12px;font:inherit;font-size:13.5px;font-weight:600;outline:none;min-width:290px;cursor:pointer}
+#crumb{display:flex;gap:6px;align-items:center;font-size:12.5px}
+#crumb button{padding:5px 11px;border-radius:14px;border:1px solid var(--line);color:#c5d2df}#crumb button:hover{border-color:#fff;color:#fff}#crumb button.on{background:rgba(255,255,255,.14);color:#fff}
+#side{position:fixed;right:26px;top:190px;width:330px;max-height:calc(100% - 300px);overflow:auto;padding:20px;z-index:10;display:none}
+#side h3{font-size:17px;margin-bottom:2px}#side .s{color:var(--mute);font-size:12px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:6px 6px;border-radius:8px;cursor:pointer;font-size:13px}
+.row:hover{background:rgba(255,255,255,.07)}.row em{font-style:normal;color:var(--mute);font-size:11.5px}.row b{font-variant-numeric:tabular-nums}
+.row .bar{grid-column:2/4;height:3px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}.row .bar i{display:block;height:100%;background:var(--c);border-radius:2px;transition:width .8s}
+.stat{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.stat span{color:#c5d2df}.stat b{font-variant-numeric:tabular-nums;text-align:right}.stat small{grid-column:1/3;color:var(--mute);font-size:11px}
+.stat .bar{grid-column:1/3;height:3px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}.stat .bar i{display:block;height:100%;background:var(--c)}
+#legend{position:fixed;left:26px;bottom:26px;z-index:10;padding:12px 14px;font-size:12px;color:#c5d2df;display:none;max-width:330px}
+#legend .sw{display:flex;height:9px;border-radius:5px;overflow:hidden;margin:7px 0 4px}#legend .sw i{flex:1}
+#legend .tk{display:flex;justify-content:space-between;color:var(--mute);font-size:11px}
+#zoomctl{position:fixed;right:26px;bottom:26px;z-index:12;display:flex;gap:6px}
+#zoomctl button{width:40px;height:40px;border-radius:12px;font-size:18px;background:var(--glass);border:1px solid var(--line)}
+#zoomctl button:hover{border-color:var(--acc);color:var(--acc)}#zoomctl button.w{width:auto;padding:0 14px;font-size:13px}
+#tip{position:fixed;pointer-events:none;z-index:40;padding:10px 13px;font-size:12.5px;display:none;max-width:280px;border-radius:10px}
+#tip b{font-size:13.5px}#tip div{color:var(--mute)}#tip span{color:#fff;font-weight:600}
+#built{position:fixed;inset:0;z-index:18;display:none;overflow:auto;padding:86px 5vw 110px;background:rgba(5,10,19,.86);backdrop-filter:blur(8px)}
+#built h2{font-size:34px;font-weight:750;max-width:900px;line-height:1.15;margin-bottom:8px}#built>p{color:#c5d2df;max-width:760px;margin-bottom:26px;font-size:15px}
+.flow{display:flex;gap:0;margin:0 0 30px;flex-wrap:wrap}
+.flow div{flex:1;min-width:170px;padding:16px 18px;border:1px solid var(--line);background:rgba(255,255,255,.04);position:relative;animation:rise .6s both}
+.flow div:first-child{border-radius:14px 0 0 14px}.flow div:last-child{border-radius:0 14px 14px 0;background:linear-gradient(135deg,rgba(246,176,66,.22),rgba(255,138,61,.12));border-color:rgba(246,176,66,.5)}
+.flow b{display:block;font-size:15px;margin-bottom:3px}.flow small{color:var(--mute);font-size:12.5px}.flow u{text-decoration:none;color:var(--acc);font-size:11px;letter-spacing:.16em;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{padding:20px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));transition:.3s;animation:rise .6s both;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--c)}
+.card:hover{transform:translateY(-5px);border-color:var(--c);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.card .t{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--c);font-weight:700}
+.card b{display:block;font-size:30px;font-weight:750;margin:8px 0 2px;font-variant-numeric:tabular-nums}.card h4{font-size:15px;margin-bottom:6px}.card p{font-size:13px;color:#b4c3d2}
+#case{position:fixed;inset:0;z-index:19;display:none;align-items:center;justify-content:center;background:rgba(5,10,19,.8);backdrop-filter:blur(8px);padding:20px}
+#case .box{max-width:760px;padding:42px;text-align:left;animation:rise .6s both}
+#case h2{font-size:36px;line-height:1.12;margin-bottom:12px}#case p{color:#c5d2df;font-size:15.5px;margin-bottom:8px}
+#case ol{margin:14px 0 6px 20px;color:#c5d2df}#case li{margin:5px 0}
+#load{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .8s}
+#load .logo{font-size:26px}#load .ld{width:220px;height:2px;background:rgba(255,255,255,.1);overflow:hidden;border-radius:2px}#load .ld i{display:block;height:100%;width:40%;background:var(--acc);animation:ld 1.1s infinite}
+@keyframes ld{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+@media(max-width:900px){#story{width:calc(100% - 28px);left:14px;top:auto;bottom:86px;max-height:46%}#side{display:none!important}#nav button:not(.cta){display:none}}
+</style>
+</head>
+<body>
+<div id="load"><div class="logo">ATLAS<i>·</i><small>BY TERRAIN</small></div><div class="ld"><i></i></div></div>
+<svg id="map"></svg>
+<header id="top">
+  <div class="logo">ATLAS<i>·</i><small>BY TERRAIN</small></div>
+  <nav id="nav">
+    <button data-m="story" class="on">The story</button>
+    <button data-m="explore">Explore India</button>
+    <button data-m="built">What is built</button>
+    <button data-m="terrain">Full explorer ↗</button>
+    <button data-m="case" class="cta">Live case ▸</button>
+  </nav>
+</header>
+<section id="story" class="glass"></section>
+<div id="lens" class="glass">
+  <div id="pills"></div>
+  <div id="subrow"><span id="gq"></span><select id="sub"></select><div id="crumb"></div></div>
+</div>
+<aside id="side" class="glass"></aside>
+<div id="legend" class="glass"></div>
+<div id="zoomctl"><button id="zout" class="w" title="Zoom out one level">⤺ Zoom out</button><button id="zin">+</button><button id="zmn">−</button><button id="zhome" title="All India">⌂</button></div>
+<div id="rail" class="glass"></div>
+<div id="prog"></div>
+<div id="tip" class="glass"></div>
+<section id="built"></section>
+<section id="case"><div class="box glass">
+  <div class="kick">Live case · access code required</div>
+  <h2>From a national map to a <em style="font-style:normal;color:var(--acc)">named customer list</em> a sales team can work tomorrow</h2>
+  <p>The same engine, pointed at one business question for a flat steel major across Maharashtra and Karnataka.</p>
+  <ol><li>Galvanized plain: registers turned into ranked industrial clusters and priority customers.</li><li>Colour coated: statewide micro market picks and a three-year roll-out.</li><li>A challenger market: where to attack selectively, checked on the ground.</li><li>The value case behind the picks.</li></ol>
+  <button class="go" id="openCase">Open the live case in its own window ▸</button><button class="go alt" id="closeCase">Back</button>
+  <p style="font-size:12px;color:var(--mute);margin-top:16px">Opens a separate window so the solution and the case can sit side by side. Business figures stay behind the access code.</p>
+</div></section>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script>
+(async function(){
+const $=s=>document.querySelector(s);
+const [topo,core]=await Promise.all([d3.json("data/districts.topo.json"),d3.json("data/atlas_core.json")]);
+const GC=["#f6b042","#35d0ba","#ff6b81","#6ea8ff","#c58cff","#4fd1ff","#9be564"];
+const M=core.metrics,MI={};M.forEach((m,i)=>{m.i=i;MI[m.id]=m});
+core.groups.forEach((g,i)=>{g.c=GC[i];g.ids.forEach(id=>MI[id].g=g)});
+// features
+const obj=topo.objects.data;
+const feats=topojson.feature(topo,obj).features;
+function rewind(f){const gm=f.geometry;if(!gm)return f;const polys=gm.type==="Polygon"?[gm.coordinates]:gm.coordinates;polys.forEach(p=>p.forEach(r=>{if(d3.geoArea({type:"Polygon",coordinates:[r]})>2*Math.PI)r.reverse()}));return f}
+feats.forEach(f=>{rewind(f);const r=core.d[f.properties.objectid];f.name=f.properties.district;f.st=f.properties.state;f.v=r?r.slice(2):[]});
+const val=(f,m)=>f.v[m.i];
+M.forEach(m=>{const vs=feats.map(f=>val(f,m)).filter(v=>v!=null);m.mult=(m.fmt==="pct"&&d3.max(vs)<=1.5)?100:1;m.vals=vs.sort(d3.ascending)});
+const nf=d3.format(","),ind=v=>v>=1e7?(v/1e7).toFixed(v>=1e8?0:1)+" cr":v>=1e5?(v/1e5).toFixed(v>=1e6?0:1)+" lakh":nf(Math.round(v));
+function fmt(m,v){if(v==null||isNaN(v))return "n/a";v*=m.mult;switch(m.fmt){case"pct":return v.toFixed(Math.abs(v)<10?1:0)+"%";case"int":return ind(v);case"inr":return "₹"+ind(v);case"dec2":return v.toFixed(2);default:return Math.abs(v)>=1000?ind(v):v.toFixed(1)}}
+const byState=d3.group(feats,f=>f.st);
+const stFeat=new Map();
+for(const [s,fs] of byState){const ids=new Set(fs.map(f=>f.properties.objectid));stFeat.set(s,rewind({type:"Feature",properties:{st:s},geometry:topojson.merge(topo,obj.geometries.filter(g=>ids.has(g.properties.objectid)))}))}
+const india=rewind({type:"Feature",geometry:topojson.merge(topo,obj.geometries)});
+const stMesh=topojson.mesh(topo,obj,(a,b)=>a!==b&&a.properties.state!==b.properties.state);
+// map
+const svg=d3.select("#map");let W=innerWidth,H=innerHeight;
+const proj=d3.geoMercator(),path=d3.geoPath(proj);
+const pad=()=>S.mode==="story"&&W>900?[[500,80],[W-60,H-100]]:S.mode==="explore"&&W>900?[[40,205],[W-380,H-36]]:[[30,80],[W-30,H-90]];
+const S={mode:"story",ch:0,m:MI.affluent_share,state:null,dist:null,playing:false};
+proj.fitExtent([[500,80],[W-60,H-100]],india);
+const g=svg.append("g");
+const gD=g.append("g"),gT=g.append("g"),gM=g.append("g"),gS=g.append("g"),gP=g.append("g"),gL=g.append("g");
+const dsel=gD.selectAll("path").data(feats).join("path").attr("class","dist").attr("d",path).attr("fill","#12233a")
+ .on("mousemove",(e,f)=>tip(e,`<b>${f.name}</b><div>${f.st}</div><div>${S.m.label}: <span>${fmt(S.m,val(f,S.m))}</span></div>`)).on("mouseleave",()=>tipEl.style.display="none")
+ .on("click",(e,f)=>{if(S.mode!=="explore")setMode("explore");if(S.state!==f.st)pickState(f.st);else pickDist(f)});
+gM.append("path").datum(stMesh).attr("class","stline").attr("d",path);
+gM.append("path").datum(india).attr("class","india").attr("d",path);
+const selLine=gS.append("path").attr("class","stline sel");
+const zoom=d3.zoom().scaleExtent([.8,400]).on("zoom",e=>{g.attr("transform",e.transform);K=e.transform.k;gL.selectAll("text").attr("font-size",d=>(d.s||12)/K).attr("stroke-width",3/K);gP.selectAll("circle").attr("r",d=>d.r*2.3/K)});
+let K=1;svg.call(zoom).on("dblclick.zoom",null);
+function fly(feature,dur=1900,scale=.92){const [[x0,y0],[x1,y1]]=path.bounds(feature),[[a,b],[c,d]]=pad();
+  const k=Math.min(400,scale*Math.min((c-a)/(x1-x0),(d-b)/(y1-y0)));
+  const t=d3.zoomIdentity.translate((a+c)/2,(b+d)/2).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2);
+  return svg.transition().duration(dur).ease(d3.easeCubicInOut).call(zoom.transform,t)}
+const home=(dur=1700)=>fly(india,dur,1);
+// colour
+function ramp(c){return d3.interpolateRgbBasis(["#0e1c30",d3.interpolateRgb("#0e1c30",c)(.45),c,d3.interpolateRgb(c,"#fff")(.55)])}
+function scale(m,vals){const n=7,r=ramp(m.g.c);return d3.scaleQuantile().domain(vals||m.vals).range(d3.range(n).map(i=>r(.08+.92*i/(n-1))))}
+function paint(m,dur=900,stateAvg){S.m=m;const sc=scale(m);let sv;
+  if(stateAvg){sv=new Map();for(const [s,fs] of byState){const a=d3.sum(fs,f=>f.v[MI.affluent_hh.i]||0),h=d3.sum(fs,f=>f.v[MI.hh2020_est.i]||0);sv.set(s,h?a/h:null)}}
+  dsel.transition().duration(dur).delay((f,i)=>stateAvg?0:Math.random()*350).attr("fill",f=>{const v=stateAvg?sv.get(f.st):val(f,m);return v==null?"#101c2c":sc(v)});
+  legend(m,sc)}
+function legend(m,sc){const q=sc.quantiles();$("#legend").innerHTML=`<b>${m.label}</b><div class="sw">${sc.range().map(c=>`<i style="background:${c}"></i>`).join("")}</div><div class="tk"><span>${fmt(m,m.vals[0])}</span><span>median ${fmt(m,d3.median(m.vals))}</span><span>${fmt(m,m.vals[m.vals.length-1])}</span></div><div style="color:var(--mute);font-size:11px;margin-top:5px" title="${m.src||""}">${m.vin?"Vintage "+m.vin+" · ":""}hover a district for its value</div>`}
+const tipEl=$("#tip");function tip(e,h){tipEl.innerHTML=h;tipEl.style.display="block";const x=Math.min(e.clientX+16,W-300),y=Math.min(e.clientY+16,H-120);tipEl.style.left=x+"px";tipEl.style.top=y+"px"}
+function dim(fn){dsel.classed("dim",f=>fn?!fn(f):false)}
+function labels(arr){gL.selectAll("text").data(arr,d=>d.t).join(en=>en.append("text").attr("class","lab").attr("opacity",0).call(s=>s.transition().delay(900).duration(600).attr("opacity",1)),u=>u,ex=>ex.remove()).attr("x",d=>d.x).attr("y",d=>d.y).attr("font-size",d=>(d.s||12)/K).attr("stroke-width",3/K).text(d=>d.t)}
+function clearDrill(){gT.selectAll("*").transition().duration(300).attr("opacity",0).remove();gP.selectAll("*").remove();labels([]);dsel.classed("hot",false)}
+// talukas + PINs
+const slug=s=>s.toLowerCase().replace(/&/g,"").replace(/\s+/g,"-");
+const sdCache={};
+async function talukas(f){const s=slug(f.st);if(!sdCache[s]){try{const [t,a]=await Promise.all([d3.json(`data/subdistricts/${s}.topo.json`),d3.json(`data/subdistricts/${s}.attr.json`)]);sdCache[s]=topojson.feature(t,t.objects.data).features.map(x=>{rewind(x);x.a=a[x.properties.sdkey]||{};return x})}catch(e){sdCache[s]=[]}}
+  const oid=+f.properties.objectid,fs=sdCache[s].filter(x=>+x.a.district_objectid===oid);
+  const sc=d3.scaleQuantile().domain(fs.map(x=>x.a.hh2020_est||0)).range(["#16314f","#1f5d86","#2a8fa8","#35d0ba","#b9f5e6"]);
+  gT.selectAll("*").remove();
+  gT.selectAll("path").data(fs).join("path").attr("class","tal").attr("d",path).attr("fill",x=>sc(x.a.hh2020_est||0)).attr("opacity",0)
+   .on("mousemove",(e,x)=>tip(e,`<b>${x.a.sd_name||"Sub-district"}</b><div>Micro market · ${f.name}</div><div>Households: <span>${ind(x.a.hh2020_est||0)}</span></div><div>Affluent households: <span>${ind(x.a.affluent_hh||0)}</span></div><div>Km to nearest large-format store: <span>${(x.a.km_to_lfr_popwt||0).toFixed(1)}</span></div>`)).on("mouseleave",()=>tipEl.style.display="none")
+   .on("click",(e,x)=>{fly(x,1400,.8)})
+   .transition().delay((x,i)=>700+i*45).duration(500).attr("opacity",.96);
+  labels(fs.slice().sort((a,b)=>(b.a.hh2020_est||0)-(a.a.hh2020_est||0)).slice(0,6).map(x=>{const [cx,cy]=path.centroid(x);return{x:cx,y:cy,t:x.a.sd_name,s:11}}));
+  return fs}
+function pins(f,delay=1500){const ps=core.pins.filter(p=>d3.geoContains(f,[p[3],p[2]])).map(p=>{const [x,y]=proj([p[3],p[2]]);return{p,x,y,r:1.6+Math.sqrt(p[4])/70}});
+  gP.selectAll("circle").data(ps).join("circle").attr("class","pin").attr("cx",d=>d.x).attr("cy",d=>d.y).attr("fill",d=>/urban/i.test(d.p[5])?"#f6b042":"#ffe9c2").attr("r",d=>d.r*2.3/K).attr("opacity",0)
+   .on("mousemove",(e,d)=>tip(e,`<b>PIN ${d.p[0]}</b><div>${d.p[1]}</div><div>Homes: <span>${ind(d.p[4])}</span></div><div>Settlement: <span>${d.p[5]}</span></div>`)).on("mouseleave",()=>tipEl.style.display="none")
+   .transition().delay((d,i)=>delay+i*9).duration(450).attr("opacity",.93);
+  return ps.length}
+const F=(st,name)=>feats.find(f=>f.st===st&&f.name===name);
+// ---------- story ----------
+const C=core.counts;
+const lv=i=>`<div class="lvls">${["National","State","District","Micro market","PIN code"].map((t,j)=>`<span class="${j===i?"on":j<i?"done":""}">${t}</span>`).join("")}</div>`;
+const CH=[
+{k:"Start",html:()=>`<div class="kick">ATLAS by TERRAIN</div><h1>India is not one market. It is <em>${nf(C.pins)} of them.</em></h1><p class="lede">One evidence base that reads the country from the national map down to a single PIN code, so every where-to-play and how-to-win call rests on the market as it is, not on an average.</p>
+<div class="kpis"><div class="kpi"><b data-n="${C.districts}">0</b><small>districts scored</small></div><div class="kpi"><b data-n="${C.sub}">0</b><small>micro markets</small></div><div class="kpi"><b data-n="${C.pins}">0</b><small>PIN codes</small></div><div class="kpi"><b data-n="${C.metrics}">0</b><small>metrics, each labelled by how it was made</small></div></div>
+<button class="go" data-act="play">▶ Play the story</button><button class="go alt" data-act="explore">Explore yourself</button>`,
+ run(){clearDrill();selLine.attr("d",null);dim();paint(MI.affluent_share,1400);home(1600)}},
+{k:"The problem",html:()=>`<div class="kick">The problem</div><h1>State averages <em>hide the market</em></h1><p class="lede">Watch the map. First each state painted at its average share of affluent households. Then the same measure, district by district.</p><p class="lede">The average was never the market. Prioritisation built on it over-invests in the middle and misses the pockets of headroom.</p><div class="note">Plans set at state level put the same coverage model on districts that differ by a factor of ten.</div>`,
+ run(){clearDrill();selLine.attr("d",null);dim();home(1200);paint(MI.affluent_share,900,true);T(()=>paint(MI.affluent_share,1600),2600)}},
+{k:"State",html:()=>`<div class="kick">Zoom in · level 2 of 5</div><h1>Start where the question is: <em>Maharashtra</em></h1>${lv(1)}<p class="lede">${byState.get("Maharashtra").length} districts, one state. The gap between the strongest and the weakest district is wider than the gap between most states.</p><div class="kpis"><div class="kpi"><b>${fmt(MI.affluent_hh,d3.sum(byState.get("Maharashtra"),f=>f.v[0]))}</b><small>affluent households</small></div><div class="kpi"><b>${fmt(MI.msme_total,d3.sum(byState.get("Maharashtra"),f=>f.v[MI.msme_total.i]))}</b><small>registered MSMEs</small></div></div>`,
+ run(){clearDrill();paint(MI.affluent_share,600);dim(f=>f.st==="Maharashtra");selLine.datum(stFeat.get("Maharashtra")).attr("d",path);fly(stFeat.get("Maharashtra"))}},
+{k:"District",html:()=>{const f=F("Maharashtra","Pune");return `<div class="kick">Zoom in · level 3 of 5</div><h1>One district: <em>Pune</em></h1>${lv(2)}<p class="lede">Every district carries the full fact base: who lives here, what they own, where growth is, how thin supply is.</p><div class="kpis">${["hh2020_est","affluent_share","phonepe_amount_per_capita_ttm","msme_total"].map(id=>`<div class="kpi"><b>${fmt(MI[id],val(f,MI[id]))}</b><small>${MI[id].label}</small></div>`).join("")}</div>`},
+ run(){clearDrill();const f=F("Maharashtra","Pune");dim(x=>x.st==="Maharashtra");dsel.classed("hot",x=>x===f);selLine.datum(stFeat.get("Maharashtra")).attr("d",path);fly(f,1900,.7)}},
+{k:"Micro market",html:()=>`<div class="kick">Zoom in · level 4 of 5</div><h1>The district breaks into <em>micro markets</em></h1>${lv(3)}<p class="lede">This is the level where a territory is drawn, a distributor is appointed and an activation budget is spent. Each one has its own households, affluence and distance to supply.</p><div class="note">Hover any micro market on the map. Click one to fly into it.</div>`,
+ async run(){const f=F("Maharashtra","Pune");gP.selectAll("*").remove();dim(x=>x===f);fly(f,1500,.92);await talukas(f)}},
+{k:"PIN code",html:()=>`<div class="kick">Zoom in · level 5 of 5</div><h1>And then to the <em>PIN code</em></h1>${lv(4)}<p class="lede">Each dot is a PIN code, sized by homes. This is where outlets, dealers, fabricators and customers actually sit, and where a sales team can be pointed tomorrow morning.</p><div class="kpis"><div class="kpi"><b id="npin">…</b><small>PIN codes in Pune district</small></div><div class="kpi"><b>5</b><small>levels, one consistent fact base</small></div></div>`,
+ async run(){const f=F("Maharashtra","Pune");dim(x=>x===f);if(gT.selectAll("path").empty())await talukas(f);gT.selectAll("path").transition().duration(800).attr("opacity",.45);fly(f,1600,1.45);const n=pins(f,900);const el=$("#npin");if(el)el.textContent=n}},
+{k:"Any question",html:()=>`<div class="kick">Zoom out</div><h1>Now ask it <em>any question</em></h1><p class="lede">Seven lenses, ${M.length} measures on this view, ${C.metrics} in the full model. Pick a lens, pick a measure, and the whole country re-ranks in front of you.</p><p class="lede">Click any state, then any district, and keep going down.</p><button class="go" data-act="explore">Open the explorer ▸</button>`,
+ run(){clearDrill();selLine.attr("d",null);dim();home(2200);let i=0;const seq=["phonepe_amount_per_capita_ttm","whitespace_lfr_affluent_hh","msme_density","ookla_fixed_devices_per_1000_hh"];seq.forEach((id,j)=>T(()=>paint(MI[id],1100),1800+j*1900))}},
+{k:"What is built",html:()=>`<div class="kick">The solution</div><h1>One engine, <em>many decisions</em></h1><p class="lede">The same base already runs category editions, white space reads, outlet universes and customer lists.</p><button class="go" data-act="built">See what is built ▸</button><button class="go alt" data-act="case">Live case</button>`,
+ run(){clearDrill();dim();home(1200);paint(MI.affluent_hh,1000)}}
+];
+let timers=[];const T=(fn,ms)=>timers.push(setTimeout(fn,ms));
+function chapter(i){timers.forEach(clearTimeout);timers=[];svg.interrupt();S.ch=i;const c=CH[i];const el=$("#story");el.innerHTML=c.html();el.scrollTop=0;countUp(el);
+  document.querySelectorAll("#rail .c").forEach((b,j)=>b.classList.toggle("on",j===i));c.run();
+  if(S.playing){prog(i===1||i===6?9500:7800);T(()=>{if(i<CH.length-1)chapter(i+1);else stop()},i===1||i===6?9500:7800)}}
+function prog(ms){const p=$("#prog");p.style.transition="none";p.style.width="0";requestAnimationFrame(()=>{p.style.transition=`width ${ms}ms linear`;p.style.width="100%"})}
+function play(){S.playing=true;$("#play").textContent="❚❚";chapter(S.ch>=CH.length-1?0:Math.max(1,S.ch+(S.ch?0:1)))}
+function stop(){S.playing=false;$("#play").textContent="▶";timers.forEach(clearTimeout);const p=$("#prog");p.style.transition="none";p.style.width="0"}
+function countUp(root){root.querySelectorAll("[data-n]").forEach(b=>{const n=+b.dataset.n;d3.select(b).transition().duration(1600).tween("t",()=>{const it=d3.interpolateRound(0,n);return t=>b.textContent=nf(it(d3.easeCubicOut(t)))})})}
+$("#rail").innerHTML=`<button id="play" title="Play the story">▶</button>`+CH.map((c,i)=>`<button class="c" data-i="${i}">${c.k}</button>`).join("");
+$("#rail").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="play"){S.playing?stop():play()}else{stop();chapter(+b.dataset.i)}});
+document.addEventListener("click",e=>{const a=e.target.closest("[data-act]");if(!a)return;const x=a.dataset.act;if(x==="play")play();else setMode(x)});
+addEventListener("keydown",e=>{if(S.mode!=="story")return;if(e.key==="ArrowRight"||e.key===" "){stop();chapter(Math.min(CH.length-1,S.ch+1))}if(e.key==="ArrowLeft"){stop();chapter(Math.max(0,S.ch-1))}});
+// ---------- explore ----------
+$("#pills").innerHTML=core.groups.map((g,i)=>`<button data-g="${i}" style="--c:${g.c}"><i></i>${g.name}</button>`).join("");
+function setGroup(i,keep){const gr=core.groups[i];document.querySelectorAll("#pills button").forEach((b,j)=>b.classList.toggle("on",j===i));
+  $("#lens").style.setProperty("--c",gr.c);$("#sub").style.setProperty("--c",gr.c);$("#gq").textContent=gr.q+":";
+  $("#sub").innerHTML=gr.ids.map(id=>`<option value="${id}">${MI[id].label}</option>`).join("");
+  if(!keep){paint(MI[gr.ids[0]]);side()}}
+$("#pills").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setGroup(+b.dataset.g)});
+$("#sub").addEventListener("change",e=>{paint(MI[e.target.value]);side()});
+function crumb(){const c=$("#crumb");c.innerHTML=`<button data-c="in" class="${!S.state?"on":""}">India</button>`+(S.state?`› <button data-c="st" class="${!S.dist?"on":""}">${S.state}</button>`:"")+(S.dist?`› <button class="on">${S.dist.name}</button>`:"")}
+$("#crumb").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.c==="in")goIndia();if(b.dataset.c==="st")pickState(S.state)});
+function goIndia(){S.state=null;S.dist=null;clearDrill();selLine.attr("d",null);dim();home();crumb();side()}
+function pickState(s){S.state=s;S.dist=null;clearDrill();dim(f=>f.st===s);selLine.datum(stFeat.get(s)).attr("d",path);fly(stFeat.get(s));crumb();side()}
+async function pickDist(f){S.dist=f;crumb();side();dsel.classed("hot",x=>x===f);dim(x=>x===f);fly(f,1700,.85);const fs=await talukas(f);if(f.st==="Maharashtra"){gT.selectAll("path").transition().delay(2600).duration(600).attr("opacity",.5);pins(f,2600)}}
+function side(){const el=$("#side"),m=S.m,c=m.g.c;el.style.setProperty("--c",c);
+  if(S.dist){const f=S.dist;el.innerHTML=`<h3>${f.name}</h3><div class="s">${f.st} · ${m.g.name} lens · ${f.st==="Maharashtra"?"micro markets (shaded by households) and PIN codes on the map":"micro markets on the map, shaded by households"}</div>`+m.g.ids.map(id=>{const mm=MI[id],v=val(f,mm);const rk=v==null?null:mm.vals.length-d3.bisectLeft(mm.vals,v);return `<div class="stat"><span>${mm.label}</span><b>${fmt(mm,v)}</b><div class="bar"><i style="width:${v==null?0:100*(1-rk/mm.vals.length)}%"></i></div><small>${rk?"Rank "+rk+" of "+mm.vals.length+" districts":"not available"}</small></div>`}).join("")+`<button class="go alt" style="margin:14px 0 0" id="backSt">⤺ Back to ${f.st}</button>`;
+    $("#backSt").onclick=()=>pickState(f.st);return}
+  const pool=(S.state?byState.get(S.state):feats).filter(f=>val(f,m)!=null).sort((a,b)=>val(b,m)-val(a,m)),top=pool.slice(0,10),mx=val(top[0],m)||1;
+  el.innerHTML=`<h3>${m.label}</h3><div class="s">Top ${top.length} of ${pool.length} districts · ${S.state||"India"} · click to fly in</div>`+top.map((f,i)=>`<div class="row" data-o="${f.properties.objectid}"><em>${i+1}</em><span>${f.name}${S.state?"":` <em>${f.st}</em>`}</span><b>${fmt(m,val(f,m))}</b><div class="bar"><i style="width:${Math.max(2,100*val(f,m)/mx)}%"></i></div></div>`).join("")+`<div class="s" style="margin:12px 0 0">${m.src?"Basis: "+m.src:""}</div>`}
+$("#side").addEventListener("click",e=>{const r=e.target.closest(".row");if(!r)return;const f=feats.find(x=>x.properties.objectid==r.dataset.o);S.state=f.st;selLine.datum(stFeat.get(f.st)).attr("d",path);pickDist(f)});
+$("#zin").onclick=()=>svg.transition().duration(500).call(zoom.scaleBy,1.8);$("#zmn").onclick=()=>svg.transition().duration(500).call(zoom.scaleBy,1/1.8);
+$("#zhome").onclick=()=>{if(S.mode==="explore")goIndia();else{stop();chapter(0)}};
+$("#zout").onclick=()=>{if(S.mode!=="explore"){stop();chapter(Math.max(0,S.ch-1));return}if(S.dist)pickState(S.state);else if(S.state)goIndia();else home()};
+// ---------- built ----------
+const BUILT=[
+["Coverage",nf(C.districts),"Districts, every one scored","No household floor that leaves districts blank. National, state, district, micro market and PIN on one consistent base."],
+["Fact base",nf(C.metrics),"Metrics with a method label","Demand, momentum, ownership, economy, digital, reach and risk. Each number says how it was made and how far to trust it."],
+["White space","4,908","Large-format stores mapped","The organised electronics retail universe as of September 2026, read against affluent households to size the gap by district."],
+["Quick commerce","Layer","Dark-store footprint","Where quick commerce already serves and where the affluent base is still out of reach."],
+["Built environment","16","Industry supply layers","Factories, warehouses, industrial land use and trade, to tell influencer-led industrial markets from end-consumer markets."],
+["Housing","Layer","RERA registers and housing prices","New supply and price movement as a lead indicator for building materials demand."],
+["Climate","Layer","Wet-bulb and dry-bulb seasonality","Heat and humidity by district for cooling, roofing and seasonal categories."],
+["Category edition","629","Micro market belts scored for roofing","Colour-coated activation map across two states: district priority, belts, tiers and the lead below-the-line play for each."],
+["Customer universe","2.24 lakh","End users from public registers","About 71 lakh registrations filtered to steel-relevant enterprises, then end users, then 140 industrial clusters with a named list."],
+["Outlet universe","Pilot","Register pull and geocoding at PIN level","Three-list outlet evidence for a single PIN code, tiered and placed on the map block by block."],
+["Affluence","Index","Open affluence index by PIN","A PIN-level read of affluence built only from open data, comparable across the country."],
+["Decision layer","Q&A","Where to play, how to win","Question-led views that turn the map into a prioritised list, with stories that explain what the numbers mean."]];
+$("#built").innerHTML=`<div class="kick">The solution, end to end</div><h2>From raw public evidence to a decision a sales head can act on</h2><p>Everything below runs on the same base you just flew through. A new category or a new client question is a new lens, not a new build.</p>
+<div class="flow">${[["01","Evidence","Census, surveys, registers, satellite, payments, vehicles, maps"],["02","One grid","Everything brought to a common 1 km base and rolled up five levels"],["03","Lenses","Mass, premium, growth, structure, reach, risk and category fit"],["04","Micro markets","Belts and clusters scored, tiered and ranked"],["05","Action","Territories, outlet and customer lists, activation plans, value case"]].map(([n,t,s],i)=>`<div style="animation-delay:${i*.09}s"><u>${n}</u><b>${t}</b><small>${s}</small></div>`).join("")}</div>
+<div class="grid">${BUILT.map(([t,n,h,p],i)=>`<div class="card" style="--c:${GC[i%7]};animation-delay:${.3+i*.05}s"><div class="t">${t}</div><b>${n}</b><h4>${h}</h4><p>${p}</p></div>`).join("")}</div>
+<div style="margin-top:28px"><button class="go" data-act="case">Open the live case ▸</button><button class="go alt" data-act="terrain">Full explorer ↗</button><button class="go alt" data-act="explore">Back to the map</button></div>`;
+// ---------- modes ----------
+function setMode(x){if(x==="terrain"){window.open("terrain.html","_blank");return}
+  if(x==="case"){$("#case").style.display="flex";return}
+  stop();S.mode=x;document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.m===x));
+  $("#built").style.display=x==="built"?"block":"none";$("#case").style.display="none";
+  $("#story").style.display=x==="story"?"block":"none";$("#rail").style.display=x==="story"?"flex":"none";
+  $("#lens").style.display=x==="explore"?"flex":"none";$("#side").style.display=x==="explore"&&W>900?"block":"none";$("#legend").style.display=x==="explore"?"block":"none";
+  if(x==="story")chapter(0);
+  if(x==="explore"){timers.forEach(clearTimeout);const gi=core.groups.indexOf(S.m.g);setGroup(gi,true);$("#sub").value=S.m.id;paint(S.m,600);S.state=null;S.dist=null;clearDrill();selLine.attr("d",null);dim();crumb();side();home()}}
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setMode(b.dataset.m)});
+$("#openCase").onclick=()=>{const w=window.open("amns.html","atlas_live_case","width="+Math.min(1600,screen.availWidth)+",height="+Math.min(950,screen.availHeight)+",noopener=no");if(!w)location.href="amns.html"};
+$("#closeCase").onclick=()=>$("#case").style.display="none";
+addEventListener("resize",()=>{W=innerWidth;H=innerHeight});
+// go
+chapter(0);
+const ld=$("#load");ld.style.opacity=0;setTimeout(()=>ld.remove(),900);
+if(location.hash==="#explore")setMode("explore");if(location.hash==="#built")setMode("built");
+const hm=location.hash.match(/^#ch(\d)$/);if(hm)chapter(+hm[1]);
+})().catch(e=>{document.getElementById("load").innerHTML='<div style="color:#fff;max-width:520px;text-align:center">The map data could not be loaded. Please refresh the page.<br><small style="color:#8da2b8">'+e+'</small></div>'});
+</script>
+</body>
+</html>

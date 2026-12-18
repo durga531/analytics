@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TERRAIN · India market terrain</title>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="terrain.css">
+</head>
+<body>
+<div id="gate">
+  <div class="gBox">
+    <div class="gHead"><span class="wm">TERRAIN</span><span class="sub">India market terrain · one spine, five levels</span></div>
+    <p class="gLead">National to PIN code on one 1 km evidence spine: sixteen lenses, seven archetypes, the built environment, sixteen industry supply layers, climate and housing prices, with every number labelled by how it was made.</p>
+    <div class="gCards">
+      <div class="gCard"><div class="gK">Owner</div><h3>Google sign-in, owner account only</h3><p>Verified on the server against the Google account signed in to Claude. Adds the hand-verified LFR store universe (4,908 stores, Sep 2026) as a store-level layer, with chain presence for every unit.</p><button class="btn primary" id="gOwner">Sign in as owner</button><div class="gMsg" id="gOwnerMsg"></div></div>
+      <div class="gCard"><div class="gK">PwC team</div><h3>No sign-in needed</h3><p>The full model at every level. Store supply appears as aggregate counts, densities, distance and white space; store-level records stay with the owner.</p><button class="btn primary" id="gPwc">Enter</button></div>
+    </div>
+    <div class="gFoot">Personal research build on open data. The build pipeline and store-level records are not published. Not for redistribution.</div>
+  </div>
+</div>
+<div id="app">
+  <header id="top">
+    <div class="brand"><span class="wm">TERRAIN</span><span class="sub">India market terrain · one spine, five levels</span></div>
+    <nav id="levels"><span class="lbl">View</span><button data-level="national">National</button><button data-level="state">State</button><button data-level="district">District</button><button data-level="micro">Micro-market</button><button data-level="pin">PIN code</button></nav>
+    <div class="ctl"><span class="lbl">Colour by</span><select id="lensSel"></select></div>
+    <div class="ctl" id="surfaceCtl"><span class="lbl">Surface</span><select id="surfaceSel"><option value="">Districts, no borders</option><option value="wealth">Wealth, 1 km</option><option value="density">Population density, 1 km</option><option value="upper_hh">Upper-wealth households, 1 km</option></select></div>
+    <div class="right"><span id="modeBadge" class="badge"></span><button class="btn ghost" id="modeSwitch">Switch entry</button><button class="btn ghost" id="methodBtn">Method</button></div>
+  </header>
+  <div id="crumbs"></div>
+  <main id="main">
+    <aside id="left"><div id="leftBody"></div></aside>
+    <section id="centre">
+      <div id="map"></div>
+      <div id="legend"><div class="lgTop"><span id="lgTitle"></span></div><div id="lgBar"></div><div id="lgTicks"></div><div id="lgMeta"></div></div>
+      <div id="mapCtl"><button class="btn small" id="btnUp">↑ Up</button><button class="btn small" id="btnDown">↓ Drill down</button><button class="btn small" id="btnFit">Fit</button><label class="chk ownerOnly"><input type="checkbox" id="chkLfr"> LFR stores</label><label class="chk"><input type="checkbox" id="chkQc"> Dark stores</label><button class="btn small" id="layersBtn">Layers ▾</button></div>
+      <div id="layersPanel" class="hidden"></div>
+      <div id="tip" class="hidden"></div>
+    </section>
+    <aside id="right"><div class="rtabs"><button data-rt="unit" class="on">Selection</button><button data-rt="lens">Lens</button><button data-rt="rank">Rank</button></div><div id="rightBody"></div></aside>
+  </main>
+  <div id="mTabs"><button data-pane="left">Context</button><button data-pane="centre" class="on">Map</button><button data-pane="right">Detail</button></div>
+  <div id="sheet" class="hidden"><div class="sheetBox"><div class="sheetHead"><span id="sTitle"></span><button id="sClose" class="btn ghost">Close</button></div><div id="sBody"></div></div></div>
+  <div id="status"></div>
+</div>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/h3-js@4.1.0/dist/h3-js.umd.js"></script>
+<script src="stories.js"></script>
+<script src="terrain.js"></script>
+<style>
+.xTabs{display:flex;gap:4px;align-items:center;flex:0 0 auto}
+.xTabs button{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--line,#ddd);background:#fff;border-radius:6px;cursor:pointer;color:#2d2d2d;white-space:nowrap}
+.xTabs button.on{background:var(--accent,#1f4e79);border-color:var(--accent,#1f4e79);color:#fff;font-weight:600}
+#xGateTabs{position:fixed;top:0;left:0;right:0;z-index:70;padding:8px 18px;background:#fff;border-bottom:1px solid var(--line,#ddd)}
+#xGateTabs.hidden{display:none}
+body.xBar #home{top:49px!important}
+#xAmns{position:fixed;left:0;right:0;bottom:0;border:0;width:100%;z-index:65;background:#0b1622;display:none}
+#xAmns.show{display:block}
+</style>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var gate=$('#gate'), top=$('#top'), frame=document.createElement('iframe');
+  frame.id='xAmns'; frame.title='AM/NS showcase'; document.body.appendChild(frame);
+  function bar(id){var n=document.createElement('nav');n.className='xTabs';if(id)n.id=id;
+    n.innerHTML='<button data-x="home">◂ ATLAS home</button><button data-x="terrain" class="on">TERRAIN</button><button data-x="amns">AM/NS showcase</button>';
+    n.addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.dataset.x)});return n}
+  var hdr=bar(), gbar=bar('xGateTabs'); top.insertBefore(hdr,top.firstChild); document.body.appendChild(gbar);
+  // overlay = gate or the stories landing (#home, made by stories.js); both cover the header, so the tab bar floats above them
+  function gateOn(){var hm=document.getElementById('home');return !gate.classList.contains('hidden')||(hm&&getComputedStyle(hm).display!=='none')}
+  function sync(){var on=gateOn();gbar.classList.toggle('hidden',!on);document.body.classList.toggle('xBar',on);gate.style.paddingTop=on?'64px':''}
+  function go(x){ if(x==='home'){location.href='index.html';return}
+    document.querySelectorAll('.xTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.x===x)});
+    if(x==='amns'){ if(!frame.src) frame.src='amns.html';
+      frame.classList.add('show'); place(); }
+    else { frame.classList.remove('show'); window.dispatchEvent(new Event('resize')); }
+  }
+  // an iframe ignores top+bottom for height, so size it explicitly below the visible tab bar
+  function place(){ if(!frame.classList.contains('show')) return; var t=gateOn()?gbar.offsetHeight:top.getBoundingClientRect().bottom; frame.style.top=t+'px'; frame.style.height=(window.innerHeight-t)+'px'; }
+  window.addEventListener('resize',place);
+  new MutationObserver(function(){ sync(); place(); }).observe(gate,{attributes:true,attributeFilter:['class']});
+  sync(); setInterval(function(){sync();place()},400);
+  // gate: hide owner sign-in (cannot work outside Claude); open-access card; no PwC wording
+  var own=$('#gOwner'); if(own){var c=own.closest('.gCard'); if(c) c.style.display='none'}
+  var pc=$('#gPwc'); if(pc){var card=pc.closest('.gCard'); card.querySelector('.gK').textContent='Open access'; card.querySelector('h3').textContent='Explore the model'}
+  var badge=$('#modeBadge'); new MutationObserver(function(){ if(/pwc/i.test(badge.textContent)) badge.textContent='Open access'; }).observe(badge,{childList:true,characterData:true,subtree:true});
+})();
+</script>
+</body>
+</html>
