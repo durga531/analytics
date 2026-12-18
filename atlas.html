@@ -190,7 +190,7 @@ function paint(m,dur=900,stateAvg){S.m=m;const sc=scale(m);let sv;
   if(stateAvg){sv=new Map();for(const [s,fs] of byState){const a=d3.sum(fs,f=>f.v[MI.affluent_hh.i]||0),h=d3.sum(fs,f=>f.v[MI.hh2020_est.i]||0);sv.set(s,h?a/h:null)}}
   dsel.transition().duration(dur).delay((f,i)=>stateAvg?0:Math.random()*350).attr("fill",f=>{const v=stateAvg?sv.get(f.st):val(f,m);return v==null?"#101c2c":sc(v)});
   legend(m,sc)}
-function legend(m,sc){const q=sc.quantiles();$("#legend").innerHTML=`<b>${m.label}</b><div class="sw">${sc.range().map(c=>`<i style="background:${c}"></i>`).join("")}</div><div class="tk"><span>${fmt(m,m.vals[0])}</span><span>median ${fmt(m,d3.median(m.vals))}</span><span>${fmt(m,m.vals[m.vals.length-1])}</span></div><div style="color:var(--mute);font-size:11px;margin-top:5px" title="${m.src||""}">${m.vin?"Vintage "+m.vin+" · ":""}hover a district for its value</div>`}
+function legend(m,sc){const q=sc.quantiles();$("#legend").innerHTML=`<b>${m.label}</b><div class="sw">${sc.range().map(c=>`<i style="background:${c}"></i>`).join("")}</div><div class="tk"><span>${fmt(m,m.vals[0])}</span><span>median ${fmt(m,d3.median(m.vals))}</span><span>${fmt(m,m.vals[m.vals.length-1])}</span></div><div style="color:var(--mute);font-size:11px;margin-top:5px" title="${m.src||""}">${m.vin?"Vintage "+m.vin+" · ":""}click a state, then a district, to go deeper</div>`}
 const tipEl=$("#tip");function tip(e,h){tipEl.innerHTML=h;tipEl.style.display="block";const x=Math.min(e.clientX+16,W-300),y=Math.min(e.clientY+16,H-120);tipEl.style.left=x+"px";tipEl.style.top=y+"px"}
 function dim(fn){dsel.classed("dim",f=>fn?!fn(f):false)}
 function labels(arr){gL.selectAll("text").data(arr,d=>d.t).join(en=>en.append("text").attr("class","lab").attr("opacity",0).call(s=>s.transition().delay(900).duration(600).attr("opacity",1)),u=>u,ex=>ex.remove()).attr("x",d=>d.x).attr("y",d=>d.y).attr("font-size",d=>(d.s||12)/K).attr("stroke-width",3/K).text(d=>d.t)}
@@ -213,6 +213,7 @@ function pins(f,delay=1500){const ps=core.pins.filter(p=>d3.geoContains(f,[p[3],
    .on("mousemove",(e,d)=>tip(e,`<b>PIN ${d.p[0]}</b><div>${d.p[1]}</div><div>Homes: <span>${ind(d.p[4])}</span></div><div>Settlement: <span>${d.p[5]}</span></div>`)).on("mouseleave",()=>tipEl.style.display="none")
    .transition().delay((d,i)=>delay+i*9).duration(450).attr("opacity",.93);
   return ps.length}
+function topLabels(st,n=6){const m=S.m;labels(byState.get(st).filter(f=>val(f,m)!=null).sort((a,b)=>val(b,m)-val(a,m)).slice(0,n).map(f=>{const [x,y]=path.centroid(f);return{x,y,t:f.name,s:11.5}}))}
 const F=(st,name)=>feats.find(f=>f.st===st&&f.name===name);
 // ---------- story ----------
 const C=core.counts;
@@ -222,10 +223,10 @@ const CH=[
 <div class="kpis"><div class="kpi"><b data-n="${C.districts}">0</b><small>districts scored</small></div><div class="kpi"><b data-n="${C.sub}">0</b><small>micro markets</small></div><div class="kpi"><b data-n="${C.pins}">0</b><small>PIN codes</small></div><div class="kpi"><b data-n="${C.metrics}">0</b><small>metrics, each labelled by how it was made</small></div></div>
 <button class="go" data-act="play">▶ Play the story</button><button class="go alt" data-act="explore">Explore yourself</button>`,
  run(){clearDrill();selLine.attr("d",null);dim();paint(MI.affluent_share,1400);home(1600)}},
-{k:"The problem",html:()=>`<div class="kick">The problem</div><h1>State averages <em>hide the market</em></h1><p class="lede">Watch the map. First each state painted at its average share of affluent households. Then the same measure, district by district.</p><p class="lede">The average was never the market. Prioritisation built on it over-invests in the middle and misses the pockets of headroom.</p><div class="note">Plans set at state level put the same coverage model on districts that differ by a factor of ten.</div>`,
+{k:"The problem",html:()=>`<div class="kick">The problem</div><h1>State averages <em>hide the market</em></h1><p class="lede">Watch the map. First each state painted at its average share of affluent households. Then the same measure, district by district.</p><p class="lede">The average was never the market. Prioritisation built on it over-invests in the middle and misses the pockets of headroom.</p><div class="note">${(()=>{const v=byState.get("Uttar Pradesh").map(f=>val(f,MI.affluent_share)).filter(x=>x!=null);return `Inside Uttar Pradesh alone the share runs from ${fmt(MI.affluent_share,d3.min(v))} to ${fmt(MI.affluent_share,d3.max(v))} across ${v.length} districts. One state plan cannot fit both ends.`})()}</div>`,
  run(){clearDrill();selLine.attr("d",null);dim();home(1200);paint(MI.affluent_share,900,true);T(()=>paint(MI.affluent_share,1600),2600)}},
-{k:"State",html:()=>`<div class="kick">Zoom in · level 2 of 5</div><h1>Start where the question is: <em>Maharashtra</em></h1>${lv(1)}<p class="lede">${byState.get("Maharashtra").length} districts, one state. The gap between the strongest and the weakest district is wider than the gap between most states.</p><div class="kpis"><div class="kpi"><b>${fmt(MI.affluent_hh,d3.sum(byState.get("Maharashtra"),f=>f.v[0]))}</b><small>affluent households</small></div><div class="kpi"><b>${fmt(MI.msme_total,d3.sum(byState.get("Maharashtra"),f=>f.v[MI.msme_total.i]))}</b><small>registered MSMEs</small></div></div>`,
- run(){clearDrill();paint(MI.affluent_share,600);dim(f=>f.st==="Maharashtra");selLine.datum(stFeat.get("Maharashtra")).attr("d",path);fly(stFeat.get("Maharashtra"))}},
+{k:"State",html:()=>`<div class="kick">Zoom in · level 2 of 5</div><h1>Start where the question is: <em>Maharashtra</em></h1>${lv(1)}<p class="lede">${byState.get("Maharashtra").length} districts, one state. ${(()=>{const v=byState.get("Maharashtra").map(f=>val(f,MI.affluent_share)).filter(x=>x!=null);return `The share of affluent households runs from ${fmt(MI.affluent_share,d3.min(v))} in the weakest district to ${fmt(MI.affluent_share,d3.max(v))} in the strongest.`})()}</p><div class="kpis"><div class="kpi"><b>${fmt(MI.affluent_hh,d3.sum(byState.get("Maharashtra"),f=>f.v[0]))}</b><small>affluent households</small></div><div class="kpi"><b>${fmt(MI.msme_total,d3.sum(byState.get("Maharashtra"),f=>f.v[MI.msme_total.i]))}</b><small>registered MSMEs</small></div></div>`,
+ run(){clearDrill();paint(MI.affluent_share,600);dim(f=>f.st==="Maharashtra");selLine.datum(stFeat.get("Maharashtra")).attr("d",path);fly(stFeat.get("Maharashtra"));topLabels("Maharashtra",7)}},
 {k:"District",html:()=>{const f=F("Maharashtra","Pune");return `<div class="kick">Zoom in · level 3 of 5</div><h1>One district: <em>Pune</em></h1>${lv(2)}<p class="lede">Every district carries the full fact base: who lives here, what they own, where growth is, how thin supply is.</p><div class="kpis">${["hh2020_est","affluent_share","phonepe_amount_per_capita_ttm","msme_total"].map(id=>`<div class="kpi"><b>${fmt(MI[id],val(f,MI[id]))}</b><small>${MI[id].label}</small></div>`).join("")}</div>`},
  run(){clearDrill();const f=F("Maharashtra","Pune");dim(x=>x.st==="Maharashtra");dsel.classed("hot",x=>x===f);selLine.datum(stFeat.get("Maharashtra")).attr("d",path);fly(f,1900,.7)}},
 {k:"Micro market",html:()=>`<div class="kick">Zoom in · level 4 of 5</div><h1>The district breaks into <em>micro markets</em></h1>${lv(3)}<p class="lede">This is the level where a territory is drawn, a distributor is appointed and an activation budget is spent. Each one has its own households, affluence and distance to supply.</p><div class="note">Hover any micro market on the map. Click one to fly into it.</div>`,
@@ -254,13 +255,13 @@ $("#pills").innerHTML=core.groups.map((g,i)=>`<button data-g="${i}" style="--c:$
 function setGroup(i,keep){const gr=core.groups[i];document.querySelectorAll("#pills button").forEach((b,j)=>b.classList.toggle("on",j===i));
   $("#lens").style.setProperty("--c",gr.c);$("#sub").style.setProperty("--c",gr.c);$("#gq").textContent=gr.q+":";
   $("#sub").innerHTML=gr.ids.map(id=>`<option value="${id}">${MI[id].label}</option>`).join("");
-  if(!keep){paint(MI[gr.ids[0]]);side()}}
+  if(!keep){paint(MI[gr.ids[0]]);side();if(S.state&&!S.dist)topLabels(S.state)}}
 $("#pills").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setGroup(+b.dataset.g)});
-$("#sub").addEventListener("change",e=>{paint(MI[e.target.value]);side()});
+$("#sub").addEventListener("change",e=>{paint(MI[e.target.value]);side();if(S.state&&!S.dist)topLabels(S.state)});
 function crumb(){const c=$("#crumb");c.innerHTML=`<button data-c="in" class="${!S.state?"on":""}">India</button>`+(S.state?`› <button data-c="st" class="${!S.dist?"on":""}">${S.state}</button>`:"")+(S.dist?`› <button class="on">${S.dist.name}</button>`:"")}
 $("#crumb").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.c==="in")goIndia();if(b.dataset.c==="st")pickState(S.state)});
 function goIndia(){S.state=null;S.dist=null;clearDrill();selLine.attr("d",null);dim();home();crumb();side()}
-function pickState(s){S.state=s;S.dist=null;clearDrill();dim(f=>f.st===s);selLine.datum(stFeat.get(s)).attr("d",path);fly(stFeat.get(s));crumb();side()}
+function pickState(s){S.state=s;S.dist=null;clearDrill();dim(f=>f.st===s);selLine.datum(stFeat.get(s)).attr("d",path);fly(stFeat.get(s));crumb();side();topLabels(s)}
 async function pickDist(f){S.dist=f;crumb();side();dsel.classed("hot",x=>x===f);dim(x=>x===f);fly(f,1700,.85);const fs=await talukas(f);if(f.st==="Maharashtra"){gT.selectAll("path").transition().delay(2600).duration(600).attr("opacity",.5);pins(f,2600)}}
 function side(){const el=$("#side"),m=S.m,c=m.g.c;el.style.setProperty("--c",c);
   if(S.dist){const f=S.dist;el.innerHTML=`<h3>${f.name}</h3><div class="s">${f.st} · ${m.g.name} lens · ${f.st==="Maharashtra"?"micro markets (shaded by households) and PIN codes on the map":"micro markets on the map, shaded by households"}</div>`+m.g.ids.map(id=>{const mm=MI[id],v=val(f,mm);const rk=v==null?null:mm.vals.length-d3.bisectLeft(mm.vals,v);return `<div class="stat"><span>${mm.label}</span><b>${fmt(mm,v)}</b><div class="bar"><i style="width:${v==null?0:100*(1-rk/mm.vals.length)}%"></i></div><small>${rk?"Rank "+rk+" of "+mm.vals.length+" districts":"not available"}</small></div>`}).join("")+`<button class="go alt" style="margin:14px 0 0" id="backSt">⤺ Back to ${f.st}</button>`;
@@ -299,7 +300,7 @@ function setMode(x){if(x==="terrain"){window.open("terrain.html","_blank");retur
   if(x==="story")chapter(0);
   if(x==="explore"){timers.forEach(clearTimeout);const gi=core.groups.indexOf(S.m.g);setGroup(gi,true);$("#sub").value=S.m.id;paint(S.m,600);S.state=null;S.dist=null;clearDrill();selLine.attr("d",null);dim();crumb();side();home()}}
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setMode(b.dataset.m)});
-$("#openCase").onclick=()=>{const w=window.open("amns.html","atlas_live_case","width="+Math.min(1600,screen.availWidth)+",height="+Math.min(950,screen.availHeight)+",noopener=no");if(!w)location.href="amns.html"};
+$("#openCase").onclick=()=>{const w=window.open("amns.html","atlas_live_case","width="+Math.min(1600,screen.availWidth)+",height="+Math.min(950,screen.availHeight)+"");if(!w)location.href="amns.html"};
 $("#closeCase").onclick=()=>$("#case").style.display="none";
 addEventListener("resize",()=>{W=innerWidth;H=innerHeight});
 // go
